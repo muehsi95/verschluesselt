@@ -1,30 +1,31 @@
-# Verschlüsselt – persönlicher App-Prototyp
+# Verschlüsselt – ergotherapeutisches Rätseltraining
 
-## Enthalten
-- Offlinefähige PWA-Grundversion
-- Diagnose- und Therapieschwerpunkt-Eingabe
-- Standardmäßig 15 Rätsel pro Einheit
-- Eingebaute Rätselbibliothek
-- Tipps, Lösungen, Rückmeldung und Abschlussübersicht
-- Lokale Speicherung von eigenen Rätseln, Einstellungen und Spielverlauf
-- Import eigener Rätsel als JSON
-- Prompt zum Erstellen neuer Rätsel mit ChatGPT
-- Druckansicht für PDF-Ausgabe
+## Android verwenden
+Die App ist eine installierbare Web-App (PWA), keine native APK.
 
-## Kostenlos veröffentlichen
-1. GitHub-Konto anlegen.
-2. Neues öffentliches Repository erstellen, z. B. `verschluesselt`.
-3. `index.html`, `manifest.webmanifest` und `sw.js` hochladen.
-4. Repository → Settings → Pages.
-5. Bei Build and deployment `Deploy from a branch` wählen.
-6. Branch `main`, Ordner `/ (root)` auswählen und speichern.
-7. Die angezeigte GitHub-Pages-Adresse auf Android in Chrome öffnen.
-8. Chrome-Menü → Installieren / Zum Startbildschirm hinzufügen.
+1. Öffne **https://muehsi95.github.io/verschluesselt/** in Google Chrome auf Android.
+2. Warte, bis die Seite vollständig geladen ist.
+3. Öffne das Chrome-Menü (⋮) und wähle **„App installieren“** oder **„Zum Startbildschirm hinzufügen“**.
+4. Starte „Verschlüsselt“ anschließend über das neue App-Symbol. Nach dem ersten Laden ist die Grundversion auch offline verfügbar.
 
-## Wichtig
-- Die App benötigt keine KI-API und hat deshalb keine KI-Credits oder laufenden KI-Gebühren.
-- Neue KI-Rätsel werden außerhalb der App mit ChatGPT erstellt und anschließend als JSON importiert.
-- Daten bleiben im Browser-Speicher des Geräts. Browserdaten löschen kann sie entfernen. Exportiere eigene Rätsel regelmäßig.
-- Für echte Offline-Nutzung muss die App einmal online geladen und der Service Worker installiert worden sein.
-- Die Diagnose wird im lokalen Spielverlauf mitgespeichert. Keine identifizierenden Patientendaten eingeben.
-- Dies ist ein erster Prototyp. Vor klinischem Einsatz bitte fachlich, technisch und datenschutzrechtlich prüfen.
+## Download / Sicherungspunkt
+Der GitHub-Sicherungspunkt kann als ZIP heruntergeladen werden:
+https://github.com/muehsi95/verschluesselt/archive/refs/heads/savepoint/android-pwa-2026-12-17.zip
+
+Das ZIP enthält den Quellcode. Zum direkten Spielen auf Android bitte die oben genannte GitHub-Pages-Adresse verwenden und die PWA installieren.
+
+## Funktionen
+- Diagnose- und Therapieschwerpunkt als optionaler Trainingskontext
+- Rätselrunden mit Hinweisen, Lösungen und Rückmeldung
+- Rätselbibliothek und Import eigener Rätsel per JSON
+- Spielverlauf, Einstellungen und Druckansicht
+- Lokale Speicherung auf dem jeweiligen Gerät
+- Offline-Grundfunktion über einen Service Worker
+
+## Aktualisierungen
+Der Service Worker verwendet versionierte Caches. Bei einer neuen Veröffentlichung wird die neue Version beim nächsten Seitenaufruf geladen; alte App-Caches werden ersetzt. Gegebenenfalls die App einmal schließen und erneut öffnen.
+
+## Datenschutz und fachlicher Hinweis
+Einstellungen, eigene Rätsel und Spielverlauf werden lokal im Browser gespeichert. Bitte keine Patientennamen oder sonstigen identifizierenden Gesundheitsdaten eintragen. Browserdaten können durch das Löschen von Website-Daten verloren gehen; eigene Rätsel daher regelmäßig exportieren.
+
+Dies ist ein Prototyp und muss vor einem klinischen Einsatz fachlich, technisch und datenschutzrechtlich geprüft werden.
