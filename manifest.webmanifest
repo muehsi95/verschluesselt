@@ -1,0 +1,11 @@
+{
+  "name": "Verschlüsselt – Ergotherapie",
+  "short_name": "Verschlüsselt",
+  "description": "Persönliches ergotherapeutisches Rätseltraining",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#183b35",
+  "icons": []
+}

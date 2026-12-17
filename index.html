@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183b35">
+<meta name="description" content="Persönliches ergotherapeutisches Rätseltraining – offline nutzbar.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Verschlüsselt</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#172b27;--muted:#60716c;--brand:#24584d;--brand2:#dcece5;--line:#dce4df;--good:#176b45;--bad:#9a3e35;--shadow:0 10px 28px #173a3010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#183b35,#2d6658);color:#fff;padding:22px 18px 26px;border-radius:0 0 25px 25px}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:800;letter-spacing:-.6px}.tag{font-size:12px;opacity:.82}
+main{max-width:760px;margin:18px auto;padding:0 14px 40px}
+h1{font-size:23px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 10px}p{margin:7px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:var(--shadow)}
+.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd7d1;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+button{border:0;border-radius:13px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+button.secondary{background:var(--brand2);color:var(--brand)}button.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+button.danger{background:#f8e7e4;color:#87362e}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:120px}
+.bigpuzzle{font-size:clamp(23px,5vw,32px);font-weight:800;line-height:1.35;text-align:center;padding:22px 8px;overflow-wrap:anywhere}
+.progress{height:9px;background:#e6ece8;border-radius:20px;overflow:hidden}.bar{height:100%;background:#3b9271;border-radius:20px}
+.pill{display:inline-block;background:var(--brand2);color:var(--brand);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:750}
+.notice{padding:12px;border-radius:12px;background:#f0f5f1;margin-top:10px}
+.hidden{display:none!important}.stat{font-size:25px;font-weight:850}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.nav button{flex:1;min-width:105px}
+.listitem{padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.small{font-size:12px}.right{float:right}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:15px}.actions button{min-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
+<main>
+<div class="nav">
+<button class="secondary" onclick="show('home')">Start</button>
+<button class="secondary" onclick="show('library')">Rätselbibliothek</button>
+<button class="secondary" onclick="show('history')">Spielverlauf</button>
+<button class="secondary" onclick="show('settings')">Einstellungen</button>
+</div>
+
+<section id="home">
+<div class="card">
+<h1>Schön, dass du da bist!</h1>
+<p class="muted">Starte eine neue Einheit, passe sie an den therapeutischen Schwerpunkt an oder verwalte deine eigenen Rätsel.</p>
+<div class="grid">
+<div><label for="diagnosis">Diagnose / Erkrankung</label><input id="diagnosis" list="diagnoses" placeholder="z. B. Parkinson"><datalist id="diagnoses"><option>Parkinson</option><option>Schlaganfall</option><option>Aphasie</option><option>Demenz</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Depression</option><option>Leichte kognitive Störung</option><option>Andere / keine Angabe</option></datalist></div>
+<div><label for="focus">Therapieschwerpunkt</label><input id="focus" placeholder="z. B. Wortfindung, Aufmerksamkeit"></div>
+<div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option selected>Mittel</option><option>Schwer</option><option>Automatisch steigern</option></select></div>
+<div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
+</div>
+<label for="type">Rätselart</label><select id="type"><option value="all">Alle Rätselarten gemischt</option><option value="phonetic">Lautmalerei / phonetisch</option><option value="spaces">Verwirrende Wortgrenzen</option><option value="syllables">Silbenverschlüsselung</option></select>
+<div class="actions"><button onclick="startGame()">▶ Spiel starten</button></div>
+<p class="small muted">Hinweis: Die Diagnose dient zur Auswahl eines passenden Trainingsrahmens. Sie ersetzt keine individuelle Befundung.</p>
+</div>
+<div class="card"><h2>✨ Eigene Rätsel hinzufügen</h2><p class="muted">Erstelle Rätsel mit ChatGPT und importiere sie anschließend hier. Die App benötigt dafür keine KI-Verbindung.</p><button class="secondary" onclick="show('import')">Rätsel importieren / erstellen</button></div>
+<div class="card"><h2>🔒 Datenschutz</h2><p class="muted">Diese erste Version speichert Einstellungen, eigene Rätsel und Spielverlauf nur lokal in diesem Browser auf diesem Gerät. Bitte keine Patientennamen oder identifizierenden Gesundheitsdaten eintragen.</p></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="card">
+<div><span class="pill" id="roundlabel">Runde 1</span><span class="right muted" id="levelLabel"></span></div>
+<h1 id="gameTitle">Verschlüsselt</h1><p class="muted" id="intro"></p>
+<div class="progress"><div class="bar" id="progress" style="width:0%"></div></div>
+<div class="bigpuzzle" id="puzzle"></div>
+<p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p>
+<label for="answer">Deine Lösung</label><textarea id="answer" placeholder="Schreibe den entschlüsselten Satz hier ..."></textarea>
+<div class="actions"><button onclick="checkAnswer()">Antwort prüfen</button><button class="secondary" onclick="hint()">Tipp anzeigen</button><button class="ghost" onclick="reveal()">Lösung anzeigen</button></div>
+<div id="feedback" class="notice hidden"></div>
+<div class="actions"><button id="nextBtn" class="hidden" onclick="nextPuzzle()">Weiter</button><button class="ghost" onclick="endGame(true)">Einheit beenden</button></div>
+</div>
+</section>
+
+<section id="summary" class="hidden"><div class="card" id="summaryContent"></div><div class="actions"><button onclick="show('home')">Zur Startseite</button><button class="secondary" onclick="window.print()">Auswertung drucken / PDF</button></div></section>
+
+<section id="library" class="hidden">
+<div class="card"><h1>Rätselbibliothek</h1><p class="muted">Deine importierten und eingebauten Rätsel. Eigene Inhalte bleiben lokal auf diesem Gerät.</p><div id="libraryList"></div><div class="actions"><button onclick="show('import')">Rätsel hinzufügen</button><button class="ghost" onclick="exportPuzzles()">Bibliothek exportieren</button></div></div>
+</section>
+
+<section id="import" class="hidden">
+<div class="card">
+<h1>Eigene Rätsel hinzufügen</h1>
+<p class="muted">Du kannst ChatGPT bitten, ein Rätselpaket zu erstellen. Kopiere anschließend das JSON hier hinein.</p>
+<div class="actions"><button class="secondary" onclick="copyPrompt()">Prompt für ChatGPT kopieren</button></div>
+<label for="jsonImport">Rätselpaket (JSON)</label><textarea id="jsonImport" style="min-height:190px" placeholder='[{"cipher":"Däh Hund schläft untah däm Tisch.","solution":"Der Hund schläft unter dem Tisch.","hint":"Ein Haustier ...","type":"phonetic","difficulty":"leicht"}]'></textarea>
+<div class="actions"><button onclick="importPuzzles()">Importieren</button><button class="ghost" onclick="show('library')">Zur Bibliothek</button></div>
+<div id="importStatus" class="notice hidden"></div>
+</div>
+</section>
+
+<section id="history" class="hidden"><div class="card"><h1>Spielverlauf</h1><div id="historyList" class="muted">Noch keine abgeschlossenen Spiele.</div><div class="actions"><button class="ghost" onclick="clearHistory()">Verlauf löschen</button></div></div></section>
+
+<section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
+<footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
+</main>
+<script>
+const builtins = [
+{cipher:"Däh Hund schläft untah däm Tisch.",solution:"Der Hund schläft unter dem Tisch.",hint:"Ein Haustier ruht sich aus.",type:"phonetic",difficulty:"leicht"},
+{cipher:"DihSonne scheint ahmHimmäl.",solution:"Die Sonne scheint am Himmel.",hint:"Was sehen wir tagsüber am Himmel?",type:"spaces",difficulty:"leicht"},
+{cipher:"Däh Vogäl singt ahm Morgn.",solution:"Der Vogel singt am Morgen.",hint:"Ein Tier mit Federn macht Laute.",type:"phonetic",difficulty:"leicht"},
+{cipher:"DähBäcka bäcktfrische Brötchn.",solution:"Der Bäcker bäckt frische Brötchen.",hint:"Dort werden Brot und Brötchen hergestellt.",type:"spaces",difficulty:"leicht"},
+{cipher:"Däh Fisch schwimmtimWassa.",solution:"Der Fisch schwimmt im Wasser.",hint:"Dieses Tier lebt im Wasser und hat Flossen.",type:"spaces",difficulty:"leicht"},
+{cipher:"Mähin Nahbar gießt dih Pflanzn.",solution:"Mein Nachbar gießt die Pflanzen.",hint:"Jemand versorgt Blumen mit Wasser.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Dih Uhr schlägt zwölf Mal.",solution:"Die Uhr schlägt zwölf Mal.",hint:"Ein Gegenstand zeigt die Zeit an.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Morgns trinkt dih Frau ain Glas Wassa.",solution:"Morgens trinkt die Frau ein Glas Wasser.",hint:"Das Getränk ist durchsichtig und wichtig für den Körper.",type:"phonetic",difficulty:"mittel"},
+{cipher:"DähKoch schneidetd as Gemüse.",solution:"Der Koch schneidet das Gemüse.",hint:"In der Küche werden Zutaten vorbereitet.",type:"spaces",difficulty:"mittel"},
+{cipher:"Dih Kinder spielen ahm Nachmitt ahg im Park.",solution:"Die Kinder spielen am Nachmittag im Park.",hint:"Eine Tageszeit zwischen Mittag und Abend.",type:"syllables",difficulty:"mittel"},
+{cipher:"Däh Bus hält ahn däh Haltestelläh.",solution:"Der Bus hält an der Haltestelle.",hint:"Dort warten Menschen auf öffentliche Verkehrsmittel.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Bluhm braucht Sonnäh und Wassa.",solution:"Die Blume braucht Sonne und Wasser.",hint:"Eine Pflanze benötigt Licht und Flüssigkeit.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Däh Brief liegt auf däm Tisch.",solution:"Der Brief liegt auf dem Tisch.",hint:"Eine Nachricht auf Papier.",type:"phonetic",difficulty:"leicht"},
+{cipher:"DihTasse stehtneben däm Teller.",solution:"Die Tasse steht neben dem Teller.",hint:"Geschirr steht oft zusammen auf dem Tisch.",type:"spaces",difficulty:"mittel"},
+{cipher:"Däh Mann geht langsam durch däh Gartn.",solution:"Der Mann geht langsam durch den Garten.",hint:"Ein Ort mit Beeten und Pflanzen.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Däh Zug fährt durch däh Tunnel.",solution:"Der Zug fährt durch den Tunnel.",hint:"Ein langer Durchgang durch einen Berg oder unter der Erde.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Dih Frau liest ain spannendes Buch.",solution:"Die Frau liest ein spannendes Buch.",hint:"Eine Person beschäftigt sich mit einer Geschichte.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Schlüssel liegtim Flur.",solution:"Der Schlüssel liegt im Flur.",hint:"Damit kann man eine Tür öffnen.",type:"spaces",difficulty:"mittel"},
+{cipher:"Dih Katze sitzt auf däm Sofa.",solution:"Die Katze sitzt auf dem Sofa.",hint:"Ein Haustier und ein Möbelstück.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Regen klopft ahn dih Scheibäh.",solution:"Der Regen klopft an die Scheibe.",hint:"Was fällt aus den Wolken und trifft das Fenster?",type:"phonetic",difficulty:"mittel"}
+];
+let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
+let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
+let game=[],idx=0,results=[],hintsUsed=0,meta={};
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='library')renderLibrary();if(id==='history')renderHistory();}
+function norm(s){return (s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function startGame(){
+ const d=document.getElementById('diagnosis').value.trim()||'Keine Angabe', f=document.getElementById('focus').value.trim()||'Allgemeine kognitive und sprachliche Aktivierung';
+ const count=Math.max(1,Math.min(50,parseInt(document.getElementById('count').value)||15));
+ const type=document.getElementById('type').value, diff=document.getElementById('difficulty').value;
+ let pool=[...builtins,...custom].filter(p=>(type==='all'||p.type===type)&&(diff==='Automatisch steigern'||p.difficulty===diff.toLowerCase()||diff==='Mittel'));
+ if(pool.length<count){let extra=[...builtins,...custom].filter(p=>type==='all'||p.type===type);pool=extra;}
+ if(!pool.length){alert('Keine passenden Rätsel vorhanden. Bitte importiere zuerst Rätsel.');return;}
+ game=[];while(game.length<count){game.push(pool[game.length%pool.length]);}
+ game=game.sort(()=>Math.random()-.5);idx=0;results=[];hintsUsed=0;meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
+ document.getElementById('intro').textContent=`Heute trainieren wir spielerisch sprachliche und kognitive Fähigkeiten. Schwerpunkt: ${f}. Die Diagnose (${d}) dient als Kontext, nicht als Aussage über individuelle Fähigkeiten. Lies die Sätze in deinem Tempo laut vor.`;
+ show('game');renderPuzzle();
+}
+function renderPuzzle(){
+ const p=game[idx];document.getElementById('roundlabel').textContent=`Runde ${idx+1} von ${game.length}`;
+ document.getElementById('levelLabel').textContent=meta.difficulty;
+ document.getElementById('progress').style.width=((idx)/game.length*100)+'%';
+ document.getElementById('puzzle').textContent=p.cipher;
+ document.getElementById('answer').value='';
+ document.getElementById('feedback').classList.add('hidden');
+ document.getElementById('nextBtn').classList.add('hidden');
+}
+function feedback(msg){let el=document.getElementById('feedback');el.textContent=msg;el.classList.remove('hidden');}
+function checkAnswer(){
+ let p=game[idx], a=document.getElementById('answer').value.trim();
+ if(!a){feedback('Gib zuerst deine Lösung ein. Lass dir Zeit.');return;}
+ let correct=norm(a)===norm(p.solution);
+ if(!correct && p.alternatives){correct=p.alternatives.some(x=>norm(x)===norm(a));}
+ results[idx]={answer:a,correct,hint:false,revealed:false};
+ feedback(correct?'Richtig gelöst! Sehr gut – du hast den Satz entschlüsselt. 🌟':`Danke für deinen Versuch! Die Lösung lautet: ${p.solution} Du kannst die Lautfolge noch einmal langsam sprechen.`);
+ document.getElementById('nextBtn').classList.remove('hidden');
+}
+function hint(){let p=game[idx];hintsUsed++;if(!results[idx])results[idx]={answer:'',correct:false,hint:true,revealed:false};else results[idx].hint=true;feedback('💡 Tipp: '+(p.hint||'Lies den Satz langsam laut vor und achte auf die Wortgrenzen.'));}
+function reveal(){let p=game[idx];if(!results[idx])results[idx]={answer:'',correct:false,hint:false,revealed:true};else results[idx].revealed=true;feedback('Lösung: '+p.solution);}
+function nextPuzzle(){if(idx<game.length-1){idx++;renderPuzzle();}else endGame(false);}
+function endGame(early){
+ const done=results.filter(Boolean),correct=done.filter(r=>r.correct).length;
+ history.unshift({date:new Date().toLocaleString('de-DE'),diagnosis:meta.diagnosis,focus:meta.focus,total:done.length,correct,hints:hintsUsed,early});
+ localStorage.setItem('vx_history',JSON.stringify(history.slice(0,100)));
+ let rows=game.map((p,i)=>{let r=results[i]||{};return `<div class="listitem"><b>${i+1}. ${p.cipher}</b><br><span class="muted">${p.solution}</span><br><span>${r.correct?'✅ Richtig':r.revealed?'👁 Lösung angesehen':r.hint?'💡 Tipp genutzt':'— Nicht bearbeitet'}</span></div>`}).join('');
+ document.getElementById('summaryContent').innerHTML=`<h1>Deine Auswertung</h1><p class="muted">${meta.diagnosis} · Schwerpunkt: ${meta.focus}</p><div class="grid"><div class="notice"><div class="stat">${correct}/${done.length}</div><div class="muted">Richtig gelöst</div></div><div class="notice"><div class="stat">${done.length?Math.round(correct/done.length*100):0}%</div><div class="muted">Erfolgsquote der bearbeiteten Aufgaben</div></div><div class="notice"><div class="stat">${hintsUsed}</div><div class="muted">Angezeigte Tipps</div></div><div class="notice"><div class="stat">${done.length}</div><div class="muted">Bearbeitete Aufgaben</div></div></div><h2>Aufgaben und Lösungen</h2>${rows}<h2>Therapeutische Einordnung</h2><p>In dieser Spieleinheit wurden insbesondere Lauterkennung, phonologische Verarbeitung, Wortfindung, Aufmerksamkeit und kognitive Flexibilität angesprochen.</p><p><b>Beobachtbar dokumentiert:</b> Anzahl der bearbeiteten Aufgaben, korrekt entschlüsselte Sätze sowie angezeigte Tipps und Lösungen. Die App kann daraus keine Diagnose oder verlässliche Aussage über die allgemeine Leistungsfähigkeit ableiten.</p><p class="muted">${early?'Die Einheit wurde vorzeitig beendet.':'Die geplante Spieleinheit wurde abgeschlossen.'} Die Rückmeldung ist eine spielbezogene Zusammenfassung und kein standardisierter Test.</p>`;
+ show('summary');
+}
+function renderLibrary(){let all=[...builtins,...custom];document.getElementById('libraryList').innerHTML=all.map((p,i)=>`<div class="listitem"><b>${i+1}. ${p.cipher}</b><br><span class="muted">${p.difficulty||'nicht angegeben'} · ${p.type||'allgemein'} · ${i<builtins.length?'Standard':'Eigenes Rätsel'}</span></div>`).join('');}
+function renderHistory(){document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="listitem"><b>${h.date}</b><br>${h.diagnosis} · ${h.correct}/${h.total} richtig · ${h.hints} Tipps</div>`).join(''):'Noch keine abgeschlossenen Spiele.';}
+function clearHistory(){if(confirm('Den lokalen Spielverlauf wirklich löschen?')){history=[];localStorage.setItem('vx_history','[]');renderHistory();}}
+function copyPrompt(){let prompt=`Erstelle 10 hochwertige, eindeutige und natürlich klingende deutsche Rätsel für die Ergotherapie. Diagnose/Schwerpunkt gebe ich dir jeweils separat. Verwende phonetische Lautverfremdung und absichtlich irreführende Wortgrenzen/Leerzeichen. Jede Lösung muss durch langsames lautes Vorlesen eindeutig erkennbar sein. Gib ausschließlich ein valides JSON-Array mit Objekten in diesem Format zurück: [{"cipher":"verschlüsselter Satz","solution":"korrekter Satz","hint":"kurzer Tipp","type":"phonetic|spaces|syllables","difficulty":"leicht|mittel|schwer","alternatives":["mögliche alternative Lösung"]}]. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen.`;navigator.clipboard.writeText(prompt).then(()=>alert('Prompt kopiert! Öffne ChatGPT, ergänze Diagnose und Schwerpunkt und bitte um ein JSON-Rätselpaket.')).catch(()=>{document.getElementById('jsonImport').value=prompt;});}
+function importPuzzles(){try{let arr=JSON.parse(document.getElementById('jsonImport').value);if(!Array.isArray(arr))throw Error('Es wird ein JSON-Array erwartet.');let valid=arr.filter(p=>p.cipher&&p.solution);if(!valid.length)throw Error('Keine gültigen Rätsel gefunden.');custom=[...custom,...valid];localStorage.setItem('vx_custom',JSON.stringify(custom));let el=document.getElementById('importStatus');el.textContent=`${valid.length} Rätsel erfolgreich hinzugefügt.`;el.classList.remove('hidden');document.getElementById('jsonImport').value='';}catch(e){let el=document.getElementById('importStatus');el.textContent='Import nicht möglich: '+e.message;el.classList.remove('hidden');}}
+function exportPuzzles(){let blob=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meine-raetsel.json';a.click();URL.revokeObjectURL(a.href);}
+function setFont(v){document.documentElement.style.fontSize=v+'px';localStorage.setItem('vx_font',v);}
+function saveSettings(){let v=document.getElementById('fontSize').value;setFont(v);alert('Einstellungen gespeichert.');}
+if(localStorage.getItem('vx_font')){document.documentElement.style.fontSize=localStorage.getItem('vx_font')+'px';document.getElementById('fontSize').value=localStorage.getItem('vx_font');}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
