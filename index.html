@@ -132,13 +132,14 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 @keyframes blinkBuddy{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
 @media(max-width:420px){.companion{gap:9px;padding:10px}.buddy{transform:scale(.88);transform-origin:center;width:66px;flex-basis:66px}.speech{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.buddy,.buddy-eye{animation:none!important}}
-</style>\n</head>
+</style><style>.word-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.word-options button{background:#f0edff;color:#5142a2;border:1px solid #d9d0f0;box-shadow:none}.buddy.shrug:after{content:"🤷";position:absolute;right:-5px;top:18px;font-size:23px}</style>
+</head>
 <body>
 <header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
 <main>
 <div class="nav">
 <button class="secondary" onclick="show('home')">Start</button>
-<button class="secondary" onclick="show('library')">Rätselbibliothek</button>
+<button class="secondary" onclick="show('library')">Rätselbibliothek</button><button class="secondary" onclick="show('wordfind')">Wortfindung</button>
 <button class="secondary" onclick="show('history')">Spielverlauf</button>
 <button class="secondary" onclick="show('settings')">Einstellungen</button>
 </div>
@@ -155,7 +156,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 <div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
 </div>
 <label for="type">Rätselart</label><select id="type"><option value="all">Alle Rätselarten gemischt</option><option value="phonetic">Lautmalerei / phonetisch</option><option value="words">Einzelwörter</option></select>
-<div class="actions"><button onclick="startGame()">▶ Spiel starten</button></div>
+<div class="actions"><button onclick="startGame()">▶ Spiel starten</button><button class="secondary" onclick="startWordfind()">🧠 Wortfindung trainieren</button></div>
 <p class="small muted">Hinweis: Die Diagnose dient zur Auswahl eines passenden Trainingsrahmens. Sie ersetzt keine individuelle Befundung.</p>
 </div>
 <div class="card"><h2>✨ Eigene Rätsel hinzufügen</h2><p class="muted">Erstelle Rätsel mit ChatGPT und importiere sie anschließend hier. Die App benötigt dafür keine KI-Verbindung.</p><button class="secondary" onclick="show('import')">Rätsel importieren / erstellen</button></div>
@@ -165,10 +166,11 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 <section id="game" class="hidden">
 <div class="card">
 <div><span class="pill" id="roundlabel">Runde 1</span><span class="right muted" id="levelLabel"></span></div>
-<h1 id="gameTitle">Verschlüsselt</h1><p class="muted" id="intro"></p>\n<div class="companion" aria-live="polite"><div class="buddy" aria-hidden="true"><div class="buddy-ear left"></div><div class="buddy-ear right"></div><div class="buddy-face"><span class="buddy-eye"></span><span class="buddy-eye"></span><span class="buddy-smile"></span></div><div class="buddy-feet"></div></div><div class="speech" id="buddySpeech">Du schaffst das! Lies ganz in deinem Tempo. 🌟</div></div>
+<h1 id="gameTitle">Verschlüsselt</h1><p class="muted" id="intro"></p>
+<div class="companion" aria-live="polite"><div class="buddy" aria-hidden="true"><div class="buddy-ear left"></div><div class="buddy-ear right"></div><div class="buddy-face"><span class="buddy-eye"></span><span class="buddy-eye"></span><span class="buddy-smile"></span></div><div class="buddy-feet"></div></div><div class="speech" id="buddySpeech">Du schaffst das! Lies ganz in deinem Tempo. 🌟</div></div>
 <div class="progress"><div class="bar" id="progress" style="width:0%"></div></div>
 <div class="bigpuzzle" id="puzzle"></div>
-<p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p>
+<p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p><div class="actions"><button class="secondary" onclick="speakTask()">🔊 Aufgabe vorlesen</button><button class="ghost" onclick="skipPuzzle()">Aufgabe überspringen</button></div>
 <label for="answer">Deine Lösung</label><textarea id="answer" placeholder="Schreibe den entschlüsselten Satz hier ..."></textarea>
 <div class="actions"><button onclick="checkAnswer()">Antwort prüfen</button><button class="secondary" onclick="hint()">Tipp anzeigen</button><button class="ghost" onclick="reveal()">Lösung anzeigen</button></div>
 <div id="feedback" class="notice hidden"></div>
@@ -176,10 +178,10 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 </div>
 </section>
 
-<section id="summary" class="hidden"><div class="card" id="summaryContent"></div><div class="actions"><button onclick="show('home')">Zur Startseite</button><button class="secondary" onclick="window.print()">Auswertung drucken / PDF</button></div></section>
+<section id="wordfind" class="hidden"><div class="card"><h1>🧠 Wortfinder – Wortfindungstraining</h1><p class="muted">Eigenständiges Training für Wortfindungsstörungen: Gesuchte Wörter über Bedeutungsmerkmale und gestufte Hinweise finden.</p><div class="companion"><div class="buddy"><div class="buddy-face"><span class="buddy-eye"></span><span class="buddy-eye"></span><span class="buddy-smile"></span></div></div><div class="speech" id="wfSpeech">Wir finden gemeinsam das passende Wort. Lass dir Zeit! 💛</div></div><div class="pill" id="wfCategory">Kategorie</div><h2 id="wfClue">Was wird gesucht?</h2><div id="wfOptions" class="word-options"></div><div id="wfFeedback" class="notice hidden"></div><div class="actions"><button class="secondary" onclick="speakWordfind()">🔊 Hinweis vorlesen</button><button class="ghost" onclick="wordfindHint()">Nächster Hinweis</button><button onclick="nextWordfind()">Nächstes Wort</button><button class="ghost" onclick="show('home')">Beenden</button></div></div></section><section id="summary" class="hidden"><div class="card" id="summaryContent"></div><div class="actions"><button onclick="show('home')">Zur Startseite</button><button class="secondary" onclick="window.print()">Auswertung drucken / PDF</button></div></section>
 
 <section id="library" class="hidden">
-<div class="card"><h1>Rätselbibliothek</h1><p class="muted">Deine importierten und eingebauten Rätsel. Eigene Inhalte bleiben lokal auf diesem Gerät.</p><div id="libraryList"></div><div class="actions"><button onclick="show('import')">Rätsel hinzufügen</button><button class="ghost" onclick="exportPuzzles()">Bibliothek exportieren</button></div></div>
+<div class="card"><h1>Rätselbibliothek</h1><p class="muted">Suche und filtere Rätsel.</p><input id="librarySearch" placeholder="Rätsel durchsuchen …" oninput="renderLibrary()"><select id="libraryFilter" onchange="renderLibrary()"><option value="all">Alle Schwierigkeitsgrade</option><option>mittel</option><option>schwer</option><option>sehr schwer</option></select><div id="libraryList"></div><div class="actions"><button onclick="show('import')">Rätsel hinzufügen</button><button class="ghost" onclick="exportPuzzles()">Bibliothek exportieren</button></div></div>
 </section>
 
 <section id="import" class="hidden">
@@ -197,7 +199,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 
 <section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
 <footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
-<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.6.0</div>
+<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.7.0</div>
 </main>
 <script>
 const builtins = [
@@ -229,8 +231,7 @@ const builtins = [
 {cipher:"Weil dih Rechnung bereits bezahlt worden war, musste däh Kunde den offenen Betrag nicht noch einmal überweisen.",solution:"Weil die Rechnung bereits bezahlt worden war, musste der Kunde den offenen Betrag nicht noch einmal überweisen.",hint:"Achte auf das Plusquamperfekt im Passiv und die Verneinung im Hauptsatz.",type:"phonetic",difficulty:"schwer"},
 {cipher:"Dih Mitarbeiterin überprüfte sämtliche Angaben, bevor sie den ausgefüllten Antrag an dih zuständige Behörde weiterleitete.",solution:"Die Mitarbeiterin überprüfte sämtliche Angaben, bevor sie den ausgefüllten Antrag an die zuständige Behörde weiterleitete.",hint:"Achte auf den temporalen Nebensatz und die richtige Form des Artikels.",type:"phonetic",difficulty:"schwer"},
 {cipher:"Däh Spaziergänger bemerkte erst zu Hause, dass er seinen Regenschirm während des Gesprächs im Café vergessen hatte.",solution:"Der Spaziergänger bemerkte erst zu Hause, dass er seinen Regenschirm während des Gesprächs im Café vergessen hatte.",hint:"Ein dass-Satz mit Verb am Ende; zusätzlich verlangt „während“ den Genitiv.",type:"phonetic",difficulty:"schwer"},
-{cipher:"Nachdem däh Techniker sämtliche Einstellungen überprüft hatte, nahm er das Gerät wieder in Betrieb, obwohl ein Fehler weiterhin angezeigt wurde.",solution:"Nachdem der Techniker sämtliche Einstellungen überprüft hatte, nahm er das Gerät wieder in Betrieb, obwohl ein Fehler weiterhin angezeigt wurde.",hint:"Zwei Nebensätze rahmen den Hauptsatz ein. Achte auf die Verbpositionen und die Großschreibung der Nomen.",type:"phonetic",difficulty:"schwer"}
-
+{cipher:"Nachdem däh Techniker sämtliche Einstellungen überprüft hatte, nahm er das Gerät wieder in Betrieb, obwohl ein Fehler weiterhin angezeigt wurde.",solution:"Nachdem der Techniker sämtliche Einstellungen überprüft hatte, nahm er das Gerät wieder in Betrieb, obwohl ein Fehler weiterhin angezeigt wurde.",hint:"Zwei Nebensätze rahmen den Hauptsatz ein. Achte auf die Verbpositionen und die Großschreibung der Nomen.",type:"phonetic",difficulty:"schwer"},
 {cipher:"Obwohl däh Hausarzt die Befunde bereits am Vormittag angefordert hatte, erhielt dih Patientin erst eine Rückmeldung, nachdem dih Praxis sämtliche Unterlagen nochmals geprüft hatte.",solution:"Obwohl der Hausarzt die Befunde bereits am Vormittag angefordert hatte, erhielt die Patientin erst eine Rückmeldung, nachdem die Praxis sämtliche Unterlagen nochmals geprüft hatte.",hint:"Zwei Nebensätze umrahmen den Hauptsatz. Achte auf die Zeitformen und die Verbposition am Satzende.",type:"phonetic",difficulty:"sehr schwer"},
 {cipher:"Dih Angestellte, deren Vertretung kurzfristig ausgefallen war, musste den Terminplan so verändern, dass alle vereinbarten Gespräche dennoch stattfinden konnten.",solution:"Die Angestellte, deren Vertretung kurzfristig ausgefallen war, musste den Terminplan so verändern, dass alle vereinbarten Gespräche dennoch stattfinden konnten.",hint:"Ein Relativsatz und ein Folgesatz sind eingebaut. Lies die Satzteile nacheinander laut.",type:"phonetic",difficulty:"sehr schwer"},
 {cipher:"Nachdem däh Vermieter den Schaden begutachtet und eine Fachfirma beauftragt hatte, wurde dih beschädigte Wasserleitung repariert, bevor weitere Räume betroffen waren.",solution:"Nachdem der Vermieter den Schaden begutachtet und eine Fachfirma beauftragt hatte, wurde die beschädigte Wasserleitung repariert, bevor weitere Räume betroffen waren.",hint:"Achte auf die Zeitabfolge und das Passiv im mittleren Satzteil.",type:"phonetic",difficulty:"sehr schwer"},
@@ -246,7 +247,18 @@ const builtins = [
 ];
 let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
 let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
-let game=[],idx=0,results=[],hintsUsed=0,meta={};\nconst buddyLines=["Du machst das prima – Schritt für Schritt! 🌟","Lass dir Zeit. Jeder Versuch zählt!","Atme kurz durch und lies ganz in Ruhe weiter. 💜","Bleib neugierig – du bist auf einem guten Weg!","Stark, dass du dranbleibst!","Du musst nicht schnell sein. Konzentriert ist genau richtig!","Einfach weitermachen – du kannst stolz auf dich sein!","Prima Einsatz! Gönn dir einen Moment zum Nachdenken. ✨"];\nfunction encourage(){const el=document.getElementById("buddySpeech");if(el)el.textContent=buddyLines[Math.floor(Math.random()*buddyLines.length)];}\nfunction toggleCustomFocus(){const custom=document.getElementById("customFocus");const own=document.getElementById("focus").value==="custom";custom.classList.toggle("hidden",!own);if(own)custom.focus();}
+let game=[],idx=0,results=[],hintsUsed=0,meta={},wordfindIndex=0,wordfindHintIndex=0;
+const wordfindItems=[
+{word:"Thermometer",category:"Haushalt",hints:["Damit lässt sich etwas messen.","Es zeigt die Temperatur an.","Man verwendet es beispielsweise bei Fieber."],options:["Thermometer","Stethoskop","Waage","Pflaster"]},
+{word:"Regenschirm",category:"Alltag",hints:["Diesen Gegenstand nimmt man bei bestimmtem Wetter mit.","Er schützt vor Nässe von oben.","Man spannt ihn auf, wenn es regnet."],options:["Sonnenbrille","Regenschirm","Rucksack","Handtuch"]},
+{word:"Schere",category:"Haushalt",hints:["Ein Werkzeug mit zwei Griffen.","Damit kann man Papier oder Stoff schneiden.","Zwei Klingen bewegen sich gegeneinander."],options:["Zange","Schere","Lineal","Pinsel"]},
+{word:"Bibliothek",category:"Orte",hints:["Ein öffentlicher Ort, an dem man Medien ausleihen kann.","Dort gibt es viele Bücher.","Man kann dort Bücher ausleihen."],options:["Bäckerei","Bibliothek","Apotheke","Rathaus"]},
+{word:"Kompass",category:"Orientierung",hints:["Ein Hilfsmittel zur Orientierung.","Er zeigt Himmelsrichtungen an.","Seine Nadel richtet sich nach dem Magnetfeld der Erde."],options:["Kalender","Kompass","Taschenlampe","Uhr"]},
+{word:"Kühlschrank",category:"Haushalt",hints:["Ein elektrisches Gerät in der Küche.","Es hält Lebensmittel länger frisch.","Darin werden Lebensmittel gekühlt."],options:["Backofen","Kühlschrank","Geschirrspüler","Wasserkocher"]}
+];
+const buddyLines=["Du machst das prima – Schritt für Schritt! 🌟","Lass dir Zeit. Jeder Versuch zählt!","Atme kurz durch und lies ganz in Ruhe weiter. 💜","Bleib neugierig – du bist auf einem guten Weg!","Stark, dass du dranbleibst!","Du musst nicht schnell sein. Konzentriert ist genau richtig!","Einfach weitermachen – du kannst stolz auf dich sein!","Prima Einsatz! Gönn dir einen Moment zum Nachdenken. ✨"];
+function encourage(){const el=document.getElementById("buddySpeech");if(el)el.textContent=buddyLines[Math.floor(Math.random()*buddyLines.length)];}
+function toggleCustomFocus(){const custom=document.getElementById("customFocus");const own=document.getElementById("focus").value==="custom";custom.classList.toggle("hidden",!own);if(own)custom.focus();}
 function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='library')renderLibrary();if(id==='history')renderHistory();}
 function norm(s){return (s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
 function shuffleArray(items){
@@ -277,6 +289,15 @@ function renderPuzzle(){
  document.getElementById('feedback').classList.add('hidden');
  document.getElementById('nextBtn').classList.add('hidden');
 }
+function speakText(t){if(!('speechSynthesis' in window)){alert('Vorlesen wird von diesem Browser nicht unterstützt.');return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.92;window.speechSynthesis.speak(u);}
+function speakTask(){speakText(document.getElementById('puzzle').textContent);}
+function speakWordfind(){speakText(document.getElementById('wfClue').textContent);}
+function startWordfind(){wordfindIndex=Math.floor(Math.random()*wordfindItems.length);wordfindHintIndex=0;show('wordfind');renderWordfind();}
+function renderWordfind(){const x=wordfindItems[wordfindIndex];document.getElementById('wfCategory').textContent=x.category;document.getElementById('wfClue').textContent=x.hints[wordfindHintIndex];document.getElementById('wfFeedback').classList.add('hidden');document.getElementById('wfOptions').innerHTML=shuffleArray(x.options).map(w=>'<button type="button" onclick="checkWordfind(\''+w+'\')">'+w+'</button>').join('');}
+function checkWordfind(w){const x=wordfindItems[wordfindIndex],ok=w===x.word,e=document.getElementById('wfFeedback');e.textContent=ok?'Richtig! Das gesuchte Wort ist '+x.word+'. Sehr gut!':'Das passt noch nicht. Nutze einen weiteren Hinweis oder versuche es erneut.';e.classList.remove('hidden');document.getElementById('wfSpeech').textContent=ok?'Juhu, gefunden! 🎉':'Kein Problem – wir suchen gemeinsam weiter.';}
+function wordfindHint(){const x=wordfindItems[wordfindIndex];if(wordfindHintIndex<x.hints.length-1){wordfindHintIndex++;renderWordfind();}}
+function nextWordfind(){wordfindIndex=(wordfindIndex+1)%wordfindItems.length;wordfindHintIndex=0;renderWordfind();}
+function skipPuzzle(){results[idx]=results[idx]||{answer:'',correct:false,skipped:true};const b=document.querySelector('#game .buddy');if(b)b.classList.add('shrug');nextPuzzle();}
 function feedback(msg){let el=document.getElementById('feedback');el.textContent=msg;el.classList.remove('hidden');}
 function checkAnswer(){
  let p=game[idx], a=document.getElementById('answer').value.trim();
@@ -298,7 +319,7 @@ function endGame(early){
  document.getElementById('summaryContent').innerHTML=`<h1>Deine Auswertung</h1><p class="muted">${meta.diagnosis} · Schwerpunkt: ${meta.focus}</p><div class="grid"><div class="notice"><div class="stat">${correct}/${done.length}</div><div class="muted">Richtig gelöst</div></div><div class="notice"><div class="stat">${done.length?Math.round(correct/done.length*100):0}%</div><div class="muted">Erfolgsquote der bearbeiteten Aufgaben</div></div><div class="notice"><div class="stat">${hintsUsed}</div><div class="muted">Angezeigte Tipps</div></div><div class="notice"><div class="stat">${done.length}</div><div class="muted">Bearbeitete Aufgaben</div></div></div><h2>Aufgaben und Lösungen</h2>${rows}<h2>Therapeutische Einordnung</h2><p>In dieser Spieleinheit wurden insbesondere Lauterkennung, phonologische Verarbeitung, Wortfindung, Aufmerksamkeit und kognitive Flexibilität angesprochen.</p><p><b>Beobachtbar dokumentiert:</b> Anzahl der bearbeiteten Aufgaben, korrekt entschlüsselte Sätze sowie angezeigte Tipps und Lösungen. Die App kann daraus keine Diagnose oder verlässliche Aussage über die allgemeine Leistungsfähigkeit ableiten.</p><p class="muted">${early?'Die Einheit wurde vorzeitig beendet.':'Die geplante Spieleinheit wurde abgeschlossen.'} Die Rückmeldung ist eine spielbezogene Zusammenfassung und kein standardisierter Test.</p>`;
  show('summary');
 }
-function renderLibrary(){let all=[...builtins,...custom];document.getElementById('libraryList').innerHTML=all.map((p,i)=>`<div class="listitem"><b>${i+1}. ${p.cipher}</b><br><span class="muted">${p.difficulty||'nicht angegeben'} · ${p.type||'allgemein'} · ${i<builtins.length?'Standard':'Eigenes Rätsel'}</span></div>`).join('');}
+function renderLibrary(){let all=[...builtins,...custom],q=(document.getElementById('librarySearch')?.value||'').toLocaleLowerCase('de'),f=document.getElementById('libraryFilter')?.value||'all';all=all.filter(p=>(f==='all'||(p.difficulty||'').toLowerCase()===f)&&(!q||(p.cipher+' '+p.solution).toLocaleLowerCase('de').includes(q)));document.getElementById('libraryList').innerHTML=all.map((p,i)=>'<div class="listitem"><b>'+(i+1)+'. '+p.cipher+'</b><br><span class="muted">'+(p.difficulty||'nicht angegeben')+' · '+(p.type||'allgemein')+'</span></div>').join('')||'<p class="muted">Keine passenden Rätsel gefunden.</p>';}
 function renderHistory(){document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="listitem"><b>${h.date}</b><br>${h.diagnosis} · ${h.correct}/${h.total} richtig · ${h.hints} Tipps</div>`).join(''):'Noch keine abgeschlossenen Spiele.';}
 function clearHistory(){if(confirm('Den lokalen Spielverlauf wirklich löschen?')){history=[];localStorage.setItem('vx_history','[]');renderHistory();}}
 function copyPrompt(){let prompt=`Erstelle 10 hochwertige, eindeutige und natürlich klingende deutsche Rätsel für die Ergotherapie. Diagnose/Schwerpunkt gebe ich dir jeweils separat. Verwende phonetische Lautverfremdung und absichtlich irreführende Wortgrenzen/Leerzeichen. Jede Lösung muss durch langsames lautes Vorlesen eindeutig erkennbar sein. Gib ausschließlich ein valides JSON-Array mit Objekten in diesem Format zurück: [{"cipher":"verschlüsselter Satz","solution":"korrekter Satz","hint":"kurzer Tipp","type":"words|phonetic","difficulty":"leicht|mittel|schwer","alternatives":["mögliche alternative Lösung"]}]. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen.`;navigator.clipboard.writeText(prompt).then(()=>alert('Prompt kopiert! Öffne ChatGPT, ergänze Diagnose und Schwerpunkt und bitte um ein JSON-Rätselpaket.')).catch(()=>{document.getElementById('jsonImport').value=prompt;});}
