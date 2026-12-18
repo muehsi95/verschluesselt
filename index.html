@@ -460,8 +460,7 @@ function renderHistoryStats(){const d=getProgressData(),h=history||[],sum=h.redu
 function renderMaterials(){const d=getProgressData(),n=d.completed||0,ideas=['Frag deinen Therapeuten, welche Strategie dir beim Merken neuer Informationen helfen kann.','Bitte deinen Therapeuten um eine Übung, die du in eine Alltagssituation integrieren kannst.','Überlegt gemeinsam, welche Aufgaben leichter oder schwieriger geworden sind.','Frage nach einer Möglichkeit, deine Fortschritte ohne Leistungsdruck sichtbar zu machen.'];document.getElementById('materialContent').innerHTML='<div class="notice"><b>Dein bisheriger Trainingsweg</b><p>'+n+' Übungen wurden auf diesem Gerät abgeschlossen.</p></div><h2>Gesprächsimpulse</h2>'+ideas.map((x,i)=>'<div class="listitem"><b>Impuls '+(i+1)+'</b><p>'+x+'</p></div>').join('')+'<h2>Hinweis für Therapeutinnen und Therapeuten</h2><p class="muted">Die App dokumentiert nur lokal gespeicherte Übungsaktivitäten. Die Inhalte sind Anregungen und ersetzen weder Befundung noch fachliche Einschätzung. Bitte keine identifizierenden Patientendaten eintragen.</p>';}
 const previousShow=show;
 show=function(id){previousShow(id);if(id==='history'){renderHistory();renderHistoryStats();}if(id==='materials')renderMaterials();};
-const previousEndGame=endGame;
-endGame=function(early){previousEndGame(early);const d=getProgressData();if(d.lastReward&&d.lastReward.milestone&&d.claimed.includes(d.lastReward.milestone)){const el=document.getElementById('summaryContent');if(el&&!el.innerHTML.includes('Kleines Fortschritts-Goodie'))el.insertAdjacentHTML('beforeend',rewardMarkup(d.lastReward));}};
+
 setDarkMode(localStorage.getItem('vx_dark')==='1');
 
 </script>
