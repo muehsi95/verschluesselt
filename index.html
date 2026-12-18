@@ -39,6 +39,40 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 .small{font-size:12px}.right{float:right}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:15px}.actions button{min-width:100%}}
 </style>
+
+<style>
+/* Visuelle Überarbeitung – klare Hierarchie, mehr Ruhe und bessere Lesbarkeit */
+:root{--bg:#f1f5f2;--card:#ffffff;--ink:#172b27;--muted:#61736d;--brand:#176b58;--brand2:#e1f1e9;--line:#d8e5de;--shadow:0 12px 32px rgba(20,65,49,.075)}
+body{background:radial-gradient(ellipse at 10% 0%,#e3f0e9 0,transparent 34%),var(--bg);letter-spacing:.005em}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#123b35 0%,#176b58 58%,#39836b 100%);box-shadow:0 8px 26px rgba(15,57,46,.18)}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-125px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08}
+.brand{font-size:27px;letter-spacing:-.8px}
+.tag{font-size:13px;letter-spacing:.02em}
+main{max-width:800px;padding-top:20px}
+.nav{position:sticky;top:8px;z-index:5;padding:7px;background:#f1f5f2eF;backdrop-filter:blur(12px);border:1px solid #dce8e1;border-radius:16px;box-shadow:0 5px 18px #183b3510}
+.nav button{border-radius:11px;padding:10px 12px;font-size:14px}
+.card{border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 12px 32px rgba(20,65,49,.065);transition:transform .18s ease,box-shadow .18s ease}
+.card h1{letter-spacing:-.55px;font-size:25px}
+.card h2{letter-spacing:-.25px}
+#home>.card:first-child{border-top:4px solid #39836b;background:linear-gradient(145deg,#fff 0%,#fbfefc 100%)}
+input,select,textarea{border-color:#cbdcd2;border-radius:13px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#39836b;box-shadow:0 0 0 3px #39836b20}
+button{border-radius:13px;box-shadow:0 3px 8px #153d3215;transition:transform .15s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 13px #153d3220}
+button:active{transform:translateY(0)}
+button.secondary{box-shadow:none}
+button.ghost{box-shadow:none}
+.bigpuzzle{margin:18px 0 12px;padding:30px 18px;border:1px solid #d7e8de;border-radius:20px;background:linear-gradient(145deg,#f3faf6,#e8f4ed);color:#183d32;box-shadow:inset 0 1px #fff;font-size:clamp(25px,5.4vw,35px);letter-spacing:.01em}
+.progress{height:11px;background:#e6eee9;border:1px solid #dce8e1}
+.bar{background:linear-gradient(90deg,#26765f,#62ad83);transition:width .3s ease}
+.pill{letter-spacing:.025em}
+.notice{border:1px solid #e0ece4;border-radius:14px;background:#f3f8f4}
+.actions{gap:10px}
+footer{padding:24px 12px}
+@media(max-width:480px){main{padding-left:12px;padding-right:12px}.card{padding:17px;border-radius:19px}.nav{gap:5px}.nav button{min-width:calc(50% - 5px)}.bigpuzzle{padding:25px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
 </head>
 <body>
 <header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
@@ -54,6 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div class="card">
 <h1>Schön, dass du da bist!</h1>
 <p class="muted">Starte eine neue Einheit, passe sie an den therapeutischen Schwerpunkt an oder verwalte deine eigenen Rätsel.</p>
+<div class="notice" style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">🔀</span><span><b>Zufällige Rätselreihenfolge</b><br><span class="muted">Jede Einheit erhält eine neue Mischung – ohne Wiederholungen innerhalb derselben Runde.</span></span></div>
 <div class="grid">
 <div><label for="diagnosis">Diagnose / Erkrankung</label><input id="diagnosis" list="diagnoses" placeholder="z. B. Parkinson"><datalist id="diagnoses"><option>Parkinson</option><option>Schlaganfall</option><option>Aphasie</option><option>Demenz</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Depression</option><option>Leichte kognitive Störung</option><option>Andere / keine Angabe</option></datalist></div>
 <div><label for="focus">Therapieschwerpunkt</label><input id="focus" placeholder="z. B. Wortfindung, Aufmerksamkeit"></div>
@@ -132,16 +167,22 @@ let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
 let game=[],idx=0,results=[],hintsUsed=0,meta={};
 function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='library')renderLibrary();if(id==='history')renderHistory();}
 function norm(s){return (s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function shuffleArray(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ return copy;
+}
 function startGame(){
  const d=document.getElementById('diagnosis').value.trim()||'Keine Angabe', f=document.getElementById('focus').value.trim()||'Allgemeine kognitive und sprachliche Aktivierung';
  const count=Math.max(1,Math.min(50,parseInt(document.getElementById('count').value)||15));
  const type=document.getElementById('type').value, diff=document.getElementById('difficulty').value;
- let pool=[...builtins,...custom].filter(p=>(type==='all'||p.type===type)&&(diff==='Automatisch steigern'||p.difficulty===diff.toLowerCase()||diff==='Mittel'));
- if(pool.length<count){let extra=[...builtins,...custom].filter(p=>type==='all'||p.type===type);pool=extra;}
- if(!pool.length){alert('Keine passenden Rätsel vorhanden. Bitte importiere zuerst Rätsel.');return;}
- game=[];while(game.length<count){game.push(pool[game.length%pool.length]);}
- game=game.sort(()=>Math.random()-.5);idx=0;results=[];hintsUsed=0;meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
- document.getElementById('intro').textContent=`Heute trainieren wir spielerisch sprachliche und kognitive Fähigkeiten. Schwerpunkt: ${f}. Die Diagnose (${d}) dient als Kontext, nicht als Aussage über individuelle Fähigkeiten. Lies die Sätze in deinem Tempo laut vor.`;
+ let pool=[...builtins,...custom].filter(p=>type==='all'||p.type===type);
+ if(diff!=='Automatisch steigern') pool=pool.filter(p=>(p.difficulty||'').toLocaleLowerCase('de')===diff.toLocaleLowerCase('de'));
+ if(!pool.length){alert('Für diese Auswahl sind noch keine passenden Rätsel vorhanden. Bitte wähle eine andere Schwierigkeit oder importiere passende Rätsel.');return;}
+ game=shuffleArray(pool).slice(0,Math.min(count,pool.length));
+ idx=0;results=[];hintsUsed=0;meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
+ document.getElementById('intro').textContent=`Heute trainieren wir spielerisch sprachliche und kognitive Fähigkeiten. Schwerpunkt: ${f}. Die Diagnose (${d}) dient als Kontext, nicht als Aussage über individuelle Fähigkeiten. Die Rätsel erscheinen in einer zufälligen Reihenfolge – jedes nur einmal. Lies die Sätze in deinem Tempo laut vor.`;
+ if(game.length<count) document.getElementById('intro').textContent+=` Für diese Auswahl stehen ${game.length} unterschiedliche Rätsel zur Verfügung.`;
  show('game');renderPuzzle();
 }
 function renderPuzzle(){
