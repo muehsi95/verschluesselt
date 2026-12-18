@@ -152,28 +152,36 @@ footer{padding:24px 12px}
 </main>
 <script>
 const builtins = [
-{cipher:"Däh Hund schläft untah däm Tisch.",solution:"Der Hund schläft unter dem Tisch.",hint:"Ein Haustier ruht sich aus.",type:"phonetic",difficulty:"leicht"},
-{cipher:"DihSonne scheint ahmHimmäl.",solution:"Die Sonne scheint am Himmel.",hint:"Was sehen wir tagsüber am Himmel?",type:"spaces",difficulty:"leicht"},
-{cipher:"Däh Vogäl singt ahm Morgn.",solution:"Der Vogel singt am Morgen.",hint:"Ein Tier mit Federn macht Laute.",type:"phonetic",difficulty:"leicht"},
-{cipher:"DähBäcka bäcktfrische Brötchn.",solution:"Der Bäcker bäckt frische Brötchen.",hint:"Dort werden Brot und Brötchen hergestellt.",type:"spaces",difficulty:"leicht"},
-{cipher:"Däh Fisch schwimmtimWassa.",solution:"Der Fisch schwimmt im Wasser.",hint:"Dieses Tier lebt im Wasser und hat Flossen.",type:"spaces",difficulty:"leicht"},
-{cipher:"Mähin Nahbar gießt dih Pflanzn.",solution:"Mein Nachbar gießt die Pflanzen.",hint:"Jemand versorgt Blumen mit Wasser.",type:"phonetic",difficulty:"leicht"},
-{cipher:"Dih Uhr schlägt zwölf Mal.",solution:"Die Uhr schlägt zwölf Mal.",hint:"Ein Gegenstand zeigt die Zeit an.",type:"phonetic",difficulty:"leicht"},
-{cipher:"Morgns trinkt dih Frau ain Glas Wassa.",solution:"Morgens trinkt die Frau ein Glas Wasser.",hint:"Das Getränk ist durchsichtig und wichtig für den Körper.",type:"phonetic",difficulty:"mittel"},
-{cipher:"DähKoch schneidetd as Gemüse.",solution:"Der Koch schneidet das Gemüse.",hint:"In der Küche werden Zutaten vorbereitet.",type:"spaces",difficulty:"mittel"},
-{cipher:"Dih Kinder spielen ahm Nachmitt ahg im Park.",solution:"Die Kinder spielen am Nachmittag im Park.",hint:"Eine Tageszeit zwischen Mittag und Abend.",type:"syllables",difficulty:"mittel"},
-{cipher:"Däh Bus hält ahn däh Haltestelläh.",solution:"Der Bus hält an der Haltestelle.",hint:"Dort warten Menschen auf öffentliche Verkehrsmittel.",type:"phonetic",difficulty:"mittel"},
-{cipher:"Dih Bluhm braucht Sonnäh und Wassa.",solution:"Die Blume braucht Sonne und Wasser.",hint:"Eine Pflanze benötigt Licht und Flüssigkeit.",type:"phonetic",difficulty:"mittel"},
-{cipher:"Däh Brief liegt auf däm Tisch.",solution:"Der Brief liegt auf dem Tisch.",hint:"Eine Nachricht auf Papier.",type:"phonetic",difficulty:"leicht"},
-{cipher:"DihTasse stehtneben däm Teller.",solution:"Die Tasse steht neben dem Teller.",hint:"Geschirr steht oft zusammen auf dem Tisch.",type:"spaces",difficulty:"mittel"},
-{cipher:"Däh Mann geht langsam durch däh Gartn.",solution:"Der Mann geht langsam durch den Garten.",hint:"Ein Ort mit Beeten und Pflanzen.",type:"phonetic",difficulty:"mittel"},
-{cipher:"Däh Zug fährt durch däh Tunnel.",solution:"Der Zug fährt durch den Tunnel.",hint:"Ein langer Durchgang durch einen Berg oder unter der Erde.",type:"phonetic",difficulty:"leicht"},
-{cipher:"Dih Frau liest ain spannendes Buch.",solution:"Die Frau liest ein spannendes Buch.",hint:"Eine Person beschäftigt sich mit einer Geschichte.",type:"phonetic",difficulty:"leicht"},
-{cipher:"Däh Schlüssel liegtim Flur.",solution:"Der Schlüssel liegt im Flur.",hint:"Damit kann man eine Tür öffnen.",type:"spaces",difficulty:"mittel"},
-{cipher:"Dih Katze sitzt auf däm Sofa.",solution:"Die Katze sitzt auf dem Sofa.",hint:"Ein Haustier und ein Möbelstück.",type:"phonetic",difficulty:"leicht"},
-{cipher:"Däh Regen klopft ahn dih Scheibäh.",solution:"Der Regen klopft an die Scheibe.",hint:"Was fällt aus den Wolken und trifft das Fenster?",type:"phonetic",difficulty:"mittel"}
+{cipher:"Fahrrat",solution:"Fahrrad",hint:"Ein Fahrzeug mit zwei Rädern.",type:"words",difficulty:"leicht"},
+{cipher:"Kranknhaus",solution:"Krankenhaus",hint:"Dort werden kranke Menschen behandelt.",type:"words",difficulty:"leicht"},
+{cipher:"Schmettalink",solution:"Schmetterling",hint:"Ein buntes Insekt mit Flügeln.",type:"words",difficulty:"mittel"},
+{cipher:"Jahreszait",solution:"Jahreszeit",hint:"Frühling, Sommer, Herbst oder Winter.",type:"words",difficulty:"leicht"},
+{cipher:"Gemüsegartn",solution:"Gemüsegarten",hint:"Dort wachsen Salat und Gemüse.",type:"words",difficulty:"mittel"},
+{cipher:"Zahnbürstäh",solution:"Zahnbürste",hint:"Damit reinigt man die Zähne.",type:"words",difficulty:"leicht"},
+{cipher:"Aufmerksamkait",solution:"Aufmerksamkeit",hint:"Die Fähigkeit, bei einer Sache zu bleiben.",type:"words",difficulty:"schwer"},
+{cipher:"Wintahmantel",solution:"Wintermantel",hint:"Ein warmes Kleidungsstück für kalte Tage.",type:"words",difficulty:"mittel"},
+{cipher:"Geburtstagskuchn",solution:"Geburtstagskuchen",hint:"Eine süße Speise zum Geburtstag.",type:"words",difficulty:"mittel"},
+{cipher:"Däh Hund schläft unter däm Tisch.",solution:"Der Hund schläft unter dem Tisch.",hint:"Ein Haustier ruht sich aus.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Dih Sonne scheint am Himmel.",solution:"Die Sonne scheint am Himmel.",hint:"Ein schöner Tag im Freien.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Vogel singt am frühen Morgen.",solution:"Der Vogel singt am frühen Morgen.",hint:"Ein Tier begrüßt den Tagesbeginn.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Bäcker backt frische Brötchen.",solution:"Der Bäcker backt frische Brötchen.",hint:"Ein Beruf rund um Brot und Gebäck.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Fisch schwimmt im klaren Wasser.",solution:"Der Fisch schwimmt im klaren Wasser.",hint:"Ein Tier bewegt sich mit Flossen.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Morgens trinkt dih Frau ein Glas Wasser.",solution:"Morgens trinkt die Frau ein Glas Wasser.",hint:"Ein Getränk, das der Körper täglich braucht.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Däh Koch schneidet das Gemüse klein.",solution:"Der Koch schneidet das Gemüse klein.",hint:"In der Küche werden Zutaten vorbereitet.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Kinder spielen am Nachmittag im Park.",solution:"Die Kinder spielen am Nachmittag im Park.",hint:"Ein Ort mit Spielplatz und Grünflächen.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Däh Bus hält an der nächsten Haltestelle.",solution:"Der Bus hält an der nächsten Haltestelle.",hint:"Dort warten Fahrgäste auf den Bus.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Blume braucht Licht und Wasser.",solution:"Die Blume braucht Licht und Wasser.",hint:"Eine Pflanze benötigt beides zum Wachsen.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Brief liegt neben dem Kalender.",solution:"Der Brief liegt neben dem Kalender.",hint:"Zwei Dinge liegen auf einem Möbelstück.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Tasse steht neben dem Teller.",solution:"Die Tasse steht neben dem Teller.",hint:"Geschirr steht oft gemeinsam auf dem Tisch.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Mann geht langsam durch den Garten.",solution:"Der Mann geht langsam durch den Garten.",hint:"Ein Ort mit Beeten und Pflanzen.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Zug fährt durch einen langen Tunnel.",solution:"Der Zug fährt durch einen langen Tunnel.",hint:"Ein Fahrzeug fährt unter einem Berg hindurch.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Frau liest ein spannendes Buch.",solution:"Die Frau liest ein spannendes Buch.",hint:"Eine Person beschäftigt sich mit einer Geschichte.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Schlüssel liegt auf der kleinen Kommode.",solution:"Der Schlüssel liegt auf der kleinen Kommode.",hint:"Damit kann man eine Tür öffnen.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Dih Katze sitzt gemütlich auf dem Sofa.",solution:"Die Katze sitzt gemütlich auf dem Sofa.",hint:"Ein Haustier ruht sich aus.",type:"phonetic",difficulty:"leicht"},
+{cipher:"Däh Regen klopft leise an das Fenster.",solution:"Der Regen klopft leise an das Fenster.",hint:"Wassertropfen fallen vom Himmel.",type:"phonetic",difficulty:"mittel"},
+{cipher:"Nachdem es aufgehört hat zu regnen, kommt die Sonne wieder hervor.",solution:"Nachdem es aufgehört hat zu regnen, kommt die Sonne wieder hervor.",hint:"Achte auf den Nebensatz mit „nachdem“.",type:"phonetic",difficulty:"schwer"},
+{cipher:"Die Nachbarin stellt die frisch gewaschene Wäsche auf den Balkon.",solution:"Die Nachbarin stellt die frisch gewaschene Wäsche auf den Balkon.",hint:"Ein vollständiger Satz mit Subjekt, Verb und Ergänzungen.",type:"phonetic",difficulty:"schwer"}
 ];
-if(localStorage.getItem('vx_base_cleared')==='1')builtins.length=0;
 let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
 let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
 let game=[],idx=0,results=[],hintsUsed=0,meta={};
@@ -232,7 +240,7 @@ function renderLibrary(){let all=[...builtins,...custom];document.getElementById
 function renderHistory(){document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="listitem"><b>${h.date}</b><br>${h.diagnosis} · ${h.correct}/${h.total} richtig · ${h.hints} Tipps</div>`).join(''):'Noch keine abgeschlossenen Spiele.';}
 function clearHistory(){if(confirm('Den lokalen Spielverlauf wirklich löschen?')){history=[];localStorage.setItem('vx_history','[]');renderHistory();}}
 function copyPrompt(){let prompt=`Erstelle 10 hochwertige, eindeutige und natürlich klingende deutsche Rätsel für die Ergotherapie. Diagnose/Schwerpunkt gebe ich dir jeweils separat. Verwende phonetische Lautverfremdung und absichtlich irreführende Wortgrenzen/Leerzeichen. Jede Lösung muss durch langsames lautes Vorlesen eindeutig erkennbar sein. Gib ausschließlich ein valides JSON-Array mit Objekten in diesem Format zurück: [{"cipher":"verschlüsselter Satz","solution":"korrekter Satz","hint":"kurzer Tipp","type":"phonetic|spaces|syllables","difficulty":"leicht|mittel|schwer","alternatives":["mögliche alternative Lösung"]}]. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen.`;navigator.clipboard.writeText(prompt).then(()=>alert('Prompt kopiert! Öffne ChatGPT, ergänze Diagnose und Schwerpunkt und bitte um ein JSON-Rätselpaket.')).catch(()=>{document.getElementById('jsonImport').value=prompt;});}
-function importPuzzles(){try{let arr=JSON.parse(document.getElementById('jsonImport').value);if(!Array.isArray(arr))throw Error('Es wird ein JSON-Array erwartet.');let valid=arr.filter(p=>p.cipher&&p.solution);if(!valid.length)throw Error('Keine gültigen Rätsel gefunden.');builtins.length=0;localStorage.setItem('vx_base_cleared','1');custom=valid;localStorage.setItem('vx_custom',JSON.stringify(custom));let el=document.getElementById('importStatus');el.textContent=valid.length+' neue Aufgaben importiert. Die vorherige Aufgabenbibliothek wurde vollständig ersetzt.';el.classList.remove('hidden');document.getElementById('jsonImport').value='';}catch(e){let el=document.getElementById('importStatus');el.textContent='Import nicht möglich: '+e.message;el.classList.remove('hidden');}}
+function importPuzzles(){try{let arr=JSON.parse(document.getElementById('jsonImport').value);if(!Array.isArray(arr))throw Error('Es wird ein JSON-Array erwartet.');let valid=arr.filter(p=>p.cipher&&p.solution);if(!valid.length)throw Error('Keine gültigen Rätsel gefunden.');custom=valid;localStorage.setItem('vx_custom',JSON.stringify(custom));let el=document.getElementById('importStatus');el.textContent=valid.length+' neue Aufgaben importiert. Frühere importierte Aufgaben wurden gelöscht und ersetzt; die neue Grundliste bleibt erhalten.';el.classList.remove('hidden');document.getElementById('jsonImport').value='';}catch(e){let el=document.getElementById('importStatus');el.textContent='Import nicht möglich: '+e.message;el.classList.remove('hidden');}}
 function exportPuzzles(){let blob=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meine-raetsel.json';a.click();URL.revokeObjectURL(a.href);}
 function setFont(v){document.documentElement.style.fontSize=v+'px';localStorage.setItem('vx_font',v);}
 function saveSettings(){let v=document.getElementById('fontSize').value;setFont(v);alert('Einstellungen gespeichert.');}
