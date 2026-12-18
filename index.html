@@ -63,6 +63,51 @@ body.dark .picture-frame{background:#202d40;border-color:#48566d}body.dark .rewa
 @media(max-width:560px){main{padding-left:10px;padding-right:10px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{min-width:0}.card{padding:15px}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Farbwelt 2.0 – Petrol, Creme und warmes Messing */
+:root{
+ --bg:#F7F7F0;--card:#FFFFFF;--ink:#17343A;--muted:#526C6D;
+ --brand:#02343F;--brand2:#E5EFEB;--line:#D5E1DC;
+ --good:#276B50;--bad:#A63F38;--shadow:0 10px 28px #173a3010;
+ --accent:#A56F20;--accent2:#F0EDCC;--surface2:#F1F4EC;--focus:#DDA94B;
+ color-scheme:light;
+}
+header{background:linear-gradient(125deg,#02343F 0%,#07545A 62%,#347B73 100%)}
+button{background:var(--brand);color:#fff}
+button.secondary{background:#E5EFEB;color:#02343F}
+button.ghost{color:#07545A;border-color:#C8D9D2}
+button.danger{background:#F8E7E1;color:#87372F}
+.progress{background:#E2EAE4}
+.bar{background:linear-gradient(90deg,#07545A,#75A99A)}
+.pill{background:#F0EDCC;color:#62491D}
+.notice{background:#F1F4EC}
+.picture-frame{background:#EAF1EC;border-color:#C9DAD2}
+.reward-card{border-color:#DDB96E;background:linear-gradient(120deg,#F0EDCC,#FFFDF4)}
+.reward-card b{color:#684B18}
+.stat{color:#07545A}
+input,select,textarea{border-color:#C8D9D2;background:#FFFEFA}
+body.dark{
+ --bg:#10272C;--card:#19383D;--ink:#F4F4E9;--muted:#C0D0C9;
+ --brand:#8FC5B8;--brand2:#294B4F;--line:#38585A;
+ --good:#8BD2A7;--bad:#FF9B91;--shadow:0 10px 28px #0005;
+ --accent:#E7BD70;--accent2:#3A4B3E;--surface2:#203F42;--focus:#E7BD70;
+ color-scheme:dark;background:var(--bg)
+}
+body.dark header{background:linear-gradient(125deg,#0A2025 0%,#123D43 62%,#285B58 100%)}
+body.dark button{background:#8FC5B8;color:#10272C}
+body.dark button.secondary{background:#294B4F;color:#EAF3E9}
+body.dark button.ghost{background:transparent;color:#B5D9CC;border-color:#49696A}
+body.dark button.danger{background:#563735;color:#FFD7CE}
+body.dark .progress{background:#365357}
+body.dark .bar{background:linear-gradient(90deg,#8FC5B8,#DDB96E)}
+body.dark .pill{background:#3A4B3E;color:#F0D99D}
+body.dark .notice{background:#203F42}
+body.dark .picture-frame{background:#203F42;border-color:#49696A}
+body.dark .reward-card{background:linear-gradient(120deg,#3C3D2B,#273A39);border-color:#8C713F}
+body.dark .reward-card b{color:#F0D99D}
+body.dark .stat{color:#A8D9CB}
+body.dark input,body.dark select,body.dark textarea{background:#142F34;color:#F4F4E9;border-color:#49696A}
+
 </style>
 
 <style>
