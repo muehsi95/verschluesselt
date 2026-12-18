@@ -116,7 +116,23 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){#appVersion{bottom:6px;right:7px;font-size:9px}}
 </style>
-</head>
+<style>
+/* Begleitfigur: rein motivierend, ohne Hinweise auf Rätsellösungen */
+.companion{display:flex;align-items:center;gap:14px;margin:12px 0 18px;padding:13px 15px;border:1px solid #e6def7;border-radius:20px;background:linear-gradient(110deg,#f4efff,#effbf7);min-height:100px}
+.buddy{position:relative;width:76px;height:76px;flex:0 0 76px;animation:bobBuddy 2.8s ease-in-out infinite}
+.buddy-face{position:absolute;inset:10px 5px 7px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#ffd27b,#f2a94f);box-shadow:inset -5px -5px 0 #d9893b30,0 5px 12px #9d713326;display:flex;align-items:center;justify-content:center;gap:13px}
+.buddy-ear{position:absolute;top:3px;width:21px;height:24px;border-radius:80% 10% 70% 20%;background:#f4b65d;z-index:0}
+.buddy-ear.left{left:10px;transform:rotate(-25deg)}.buddy-ear.right{right:10px;transform:scaleX(-1) rotate(-25deg)}
+.buddy-eye{width:7px;height:10px;border-radius:50%;background:#44345d;z-index:1;animation:blinkBuddy 4.5s infinite}
+.buddy-smile{position:absolute;top:43px;width:15px;height:8px;border-bottom:2px solid #75465a;border-radius:50%}
+.buddy-feet{position:absolute;bottom:2px;left:24px;width:11px;height:7px;border-radius:50%;background:#df8b43;box-shadow:18px 0 #df8b43}
+.speech{position:relative;flex:1;background:#fff;border:1px solid #e4dcf3;border-radius:15px;padding:11px 14px;color:#5142a2;font-weight:700;font-size:14px;box-shadow:0 5px 14px #5142a210}
+.speech:before{content:"";position:absolute;left:-7px;top:29px;width:12px;height:12px;background:#fff;border-left:1px solid #e4dcf3;border-bottom:1px solid #e4dcf3;transform:rotate(45deg)}
+@keyframes bobBuddy{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes blinkBuddy{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@media(max-width:420px){.companion{gap:9px;padding:10px}.buddy{transform:scale(.88);transform-origin:center;width:66px;flex-basis:66px}.speech{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.buddy,.buddy-eye{animation:none!important}}
+</style>\n</head>
 <body>
 <header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
 <main>
@@ -134,7 +150,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 <div class="notice" style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">🔀</span><span><b>Zufällige Rätselreihenfolge</b><br><span class="muted">Jede Einheit erhält eine neue Mischung – ohne Wiederholungen innerhalb derselben Runde.</span></span></div>
 <div class="grid">
 <div><label for="diagnosis">Diagnose / Erkrankung</label><select id="diagnosis"><option value="">Bitte auswählen …</option><optgroup label="Neurologie"><option>Schlaganfall</option><option>Aphasie</option><option>Parkinson</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Hirntumor / Zustand nach Hirnoperation</option><option>Epilepsie</option><option>Polyneuropathie</option><option>Demenz nach vaskulärer Ursache</option></optgroup><optgroup label="Kognition und Gedächtnis"><option>Alzheimer-Demenz</option><option>Frontotemporale Demenz</option><option>Lewy-Körper-Demenz</option><option>Gemischte Demenz</option><option>Leichte kognitive Störung</option><option>Aufmerksamkeits- und Gedächtnisstörung</option></optgroup><optgroup label="Psychische Gesundheit"><option>Depression</option><option>Angststörung</option><option>Schizophrenie / psychotische Erkrankung</option><option>Psychische Belastungsreaktion</option></optgroup><optgroup label="Entwicklung und Lernen"><option>ADHS</option><option>Autismus-Spektrum</option><option>Entwicklungsverzögerung</option><option>Intellektuelle Beeinträchtigung</option><option>Sprachentwicklungsstörung</option><option>Lese-Rechtschreib-Störung</option></optgroup><optgroup label="Weitere Einsatzbereiche"><option>Geriatrische Mehrfacherkrankung</option><option>Chronische Erkrankung mit kognitiven Einschränkungen</option><option>Onkologische Erkrankung / Fatigue</option><option>Orthopädische Erkrankung – ergänzendes kognitives Training</option><option>Andere / keine Angabe</option></optgroup></select></div>
-<div><label for="focus">Therapieschwerpunkt</label><input id="focus" placeholder="z. B. Wortfindung, Aufmerksamkeit"></div>
+<div><label for="focus">Therapieschwerpunkt</label><select id="focus" onchange="toggleCustomFocus()"><option value="">Bitte auswählen …</option><optgroup label="Sprache und Kommunikation"><option>Wortfindung und Wortabruf</option><option>Sprachverständnis</option><option>Sprachproduktion und Satzbildung</option><option>Phonologische Verarbeitung und Lautbewusstsein</option><option>Lesen und Sprachverarbeitung</option></optgroup><optgroup label="Kognitive Funktionen"><option>Aufmerksamkeit und Konzentration</option><option>Geteilte und selektive Aufmerksamkeit</option><option>Merkfähigkeit und Gedächtnis</option><option>Arbeitsgedächtnis</option><option>Exekutive Funktionen und kognitive Flexibilität</option><option>Handlungsplanung und Problemlösen</option><option>Orientierung und Informationsverarbeitung</option><option>Verarbeitungsgeschwindigkeit</option></optgroup><optgroup label="Alltagsbezogene Fähigkeiten"><option>Alltagsorientierung und Handlungsabfolgen</option><option>Ausdauer und Belastbarkeit</option><option>Selbstständigkeit und Alltagskompetenz</option></optgroup><option value="custom">Eigener Schwerpunkt …</option></select><input id="customFocus" class="hidden" style="margin-top:8px" placeholder="Eigenen Therapieschwerpunkt eingeben"></div>
 <div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option>Mittel</option><option selected>Schwer</option><option>Automatisch steigern</option></select></div>
 <div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
 </div>
@@ -149,7 +165,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 <section id="game" class="hidden">
 <div class="card">
 <div><span class="pill" id="roundlabel">Runde 1</span><span class="right muted" id="levelLabel"></span></div>
-<h1 id="gameTitle">Verschlüsselt</h1><p class="muted" id="intro"></p>
+<h1 id="gameTitle">Verschlüsselt</h1><p class="muted" id="intro"></p>\n<div class="companion" aria-live="polite"><div class="buddy" aria-hidden="true"><div class="buddy-ear left"></div><div class="buddy-ear right"></div><div class="buddy-face"><span class="buddy-eye"></span><span class="buddy-eye"></span><span class="buddy-smile"></span></div><div class="buddy-feet"></div></div><div class="speech" id="buddySpeech">Du schaffst das! Lies ganz in deinem Tempo. 🌟</div></div>
 <div class="progress"><div class="bar" id="progress" style="width:0%"></div></div>
 <div class="bigpuzzle" id="puzzle"></div>
 <p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p>
@@ -181,7 +197,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 
 <section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
 <footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
-<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.5.0</div>
+<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.6.0</div>
 </main>
 <script>
 const builtins = [
@@ -217,7 +233,7 @@ const builtins = [
 ];
 let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
 let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
-let game=[],idx=0,results=[],hintsUsed=0,meta={};
+let game=[],idx=0,results=[],hintsUsed=0,meta={};\nconst buddyLines=["Du machst das prima – Schritt für Schritt! 🌟","Lass dir Zeit. Jeder Versuch zählt!","Atme kurz durch und lies ganz in Ruhe weiter. 💜","Bleib neugierig – du bist auf einem guten Weg!","Stark, dass du dranbleibst!","Du musst nicht schnell sein. Konzentriert ist genau richtig!","Einfach weitermachen – du kannst stolz auf dich sein!","Prima Einsatz! Gönn dir einen Moment zum Nachdenken. ✨"];\nfunction encourage(){const el=document.getElementById("buddySpeech");if(el)el.textContent=buddyLines[Math.floor(Math.random()*buddyLines.length)];}\nfunction toggleCustomFocus(){const custom=document.getElementById("customFocus");const own=document.getElementById("focus").value==="custom";custom.classList.toggle("hidden",!own);if(own)custom.focus();}
 function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='library')renderLibrary();if(id==='history')renderHistory();}
 function norm(s){return (s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
 function shuffleArray(items){
@@ -226,17 +242,17 @@ function shuffleArray(items){
  return copy;
 }
 function startGame(){
- const d=document.getElementById('diagnosis').value.trim()||'Keine Angabe', f=document.getElementById('focus').value.trim()||'Allgemeine kognitive und sprachliche Aktivierung';
+ const d=document.getElementById('diagnosis').value.trim()||'Keine Angabe', focusChoice=document.getElementById('focus').value, f=focusChoice==='custom'?(document.getElementById('customFocus').value.trim()||'Individueller Schwerpunkt'):focusChoice||'Allgemeine kognitive und sprachliche Aktivierung';
  const count=Math.max(1,Math.min(50,parseInt(document.getElementById('count').value)||15));
  const type=document.getElementById('type').value, diff=document.getElementById('difficulty').value;
  let pool=[...builtins,...custom].filter(p=>type==='all'||p.type===type);
- if(diff!=='Automatisch steigern') pool=pool.filter(p=>(p.difficulty||'').toLocaleLowerCase('de')===diff.toLocaleLowerCase('de'));
+ if(diff==='Sehr schwer') pool=pool.filter(p=>['sehr schwer','schwer'].includes((p.difficulty||'').toLocaleLowerCase('de'))); else if(diff!=='Automatisch steigern') pool=pool.filter(p=>(p.difficulty||'').toLocaleLowerCase('de')===diff.toLocaleLowerCase('de'));
  if(!pool.length){alert('Für diese Auswahl sind noch keine passenden Rätsel vorhanden. Bitte wähle eine andere Schwierigkeit oder importiere passende Rätsel.');return;}
  game=shuffleArray(pool).slice(0,Math.min(count,pool.length));
  idx=0;results=[];hintsUsed=0;meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
  document.getElementById('intro').textContent=`Heute trainieren wir spielerisch sprachliche und kognitive Fähigkeiten. Schwerpunkt: ${f}. Die Diagnose (${d}) dient als Kontext, nicht als Aussage über individuelle Fähigkeiten. Die Rätsel erscheinen in einer zufälligen Reihenfolge – jedes nur einmal. Lies Wörter und Sätze in deinem Tempo laut vor.`;
  if(game.length<count) document.getElementById('intro').textContent+=` Für diese Auswahl stehen ${game.length} unterschiedliche Rätsel zur Verfügung.`;
- show('game');renderPuzzle();
+ show('game');renderPuzzle();encourage();
 }
 function cardCase(value){const chars=[...value];let mode=Math.random()<.5;let run=0;return chars.map(ch=>{if(!/[\p{L}]/u.test(ch)){run=0;if(/[.!?;:,]/.test(ch))mode=Math.random()<.5;return ch;}if(run===0&&Math.random()<.62)mode=!mode;const out=mode?ch.toLocaleUpperCase('de'):ch.toLocaleLowerCase('de');run++;if(run>=2+Math.floor(Math.random()*4)){mode=!mode;run=0;}return out;}).join('');}
 function renderPuzzle(){
