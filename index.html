@@ -71,6 +71,17 @@ button.ghost{box-shadow:none}
 footer{padding:24px 12px}
 @media(max-width:480px){main{padding-left:12px;padding-right:12px}.card{padding:17px;border-radius:19px}.nav{gap:5px}.nav button{min-width:calc(50% - 5px)}.bigpuzzle{padding:25px 14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Kartenoptik und visuelle Leseführung */
+:root{--accent:#d9a441;--soft:#f7f2e7}
+#home .card:first-child{position:relative;overflow:hidden}
+#home .card:first-child:before{content:"";position:absolute;right:-34px;top:-48px;width:145px;height:145px;border-radius:32px;transform:rotate(25deg);background:linear-gradient(135deg,#d9a44120,#39836b12);pointer-events:none}
+#game .card{background:linear-gradient(155deg,#fff 0%,#fbfdfb 100%);border-color:#cddfd4}
+.bigpuzzle{min-height:150px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#fffdf7,#f4f8f3);border:2px solid #e6d9b8;box-shadow:0 7px 0 #e7dfce,0 14px 28px #203d3010;letter-spacing:.045em;font-family:ui-rounded,system-ui,sans-serif}
+.bigpuzzle:before{content:"KARTE";position:absolute;top:10px;left:13px;font-size:10px;letter-spacing:.18em;color:#9a865e;font-weight:800}
+#puzzle{padding:18px 8px;overflow-wrap:anywhere}
+#answer{min-height:70px}
+@media(max-width:480px){.bigpuzzle{min-height:135px}}
 </style>
 
 </head>
@@ -95,7 +106,7 @@ footer{padding:24px 12px}
 <div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option selected>Mittel</option><option>Schwer</option><option>Automatisch steigern</option></select></div>
 <div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
 </div>
-<label for="type">Rätselart</label><select id="type"><option value="all">Alle Rätselarten gemischt</option><option value="phonetic">Lautmalerei / phonetisch</option><option value="spaces">Verwirrende Wortgrenzen</option><option value="syllables">Silbenverschlüsselung</option></select>
+<label for="type">Rätselart</label><select id="type"><option value="all">Alle Rätselarten gemischt</option><option value="phonetic">Lautmalerei / phonetisch</option><option value="spaces">Verwirrende Wortgrenzen</option><option value="syllables">Silbenverschlüsselung</option><option value="words">Einzelwörter</option></select>
 <div class="actions"><button onclick="startGame()">▶ Spiel starten</button></div>
 <p class="small muted">Hinweis: Die Diagnose dient zur Auswahl eines passenden Trainingsrahmens. Sie ersetzt keine individuelle Befundung.</p>
 </div>
@@ -162,6 +173,7 @@ const builtins = [
 {cipher:"Dih Katze sitzt auf däm Sofa.",solution:"Die Katze sitzt auf dem Sofa.",hint:"Ein Haustier und ein Möbelstück.",type:"phonetic",difficulty:"leicht"},
 {cipher:"Däh Regen klopft ahn dih Scheibäh.",solution:"Der Regen klopft an die Scheibe.",hint:"Was fällt aus den Wolken und trifft das Fenster?",type:"phonetic",difficulty:"mittel"}
 ];
+if(localStorage.getItem('vx_base_cleared')==='1')builtins.length=0;
 let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
 let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
 let game=[],idx=0,results=[],hintsUsed=0,meta={};
@@ -185,11 +197,12 @@ function startGame(){
  if(game.length<count) document.getElementById('intro').textContent+=` Für diese Auswahl stehen ${game.length} unterschiedliche Rätsel zur Verfügung.`;
  show('game');renderPuzzle();
 }
+function cardCase(value){let upper=Math.random()<.5;return [...value].map(ch=>{if(!/[\p{L}]/u.test(ch))return ch;const out=upper?ch.toLocaleUpperCase('de'):ch.toLocaleLowerCase('de');if(Math.random()<.52)upper=!upper;return out;}).join('');}
 function renderPuzzle(){
  const p=game[idx];document.getElementById('roundlabel').textContent=`Runde ${idx+1} von ${game.length}`;
  document.getElementById('levelLabel').textContent=meta.difficulty;
  document.getElementById('progress').style.width=((idx)/game.length*100)+'%';
- document.getElementById('puzzle').textContent=p.cipher;
+ document.getElementById('puzzle').textContent=cardCase(p.cipher);
  document.getElementById('answer').value='';
  document.getElementById('feedback').classList.add('hidden');
  document.getElementById('nextBtn').classList.add('hidden');
@@ -219,7 +232,7 @@ function renderLibrary(){let all=[...builtins,...custom];document.getElementById
 function renderHistory(){document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="listitem"><b>${h.date}</b><br>${h.diagnosis} · ${h.correct}/${h.total} richtig · ${h.hints} Tipps</div>`).join(''):'Noch keine abgeschlossenen Spiele.';}
 function clearHistory(){if(confirm('Den lokalen Spielverlauf wirklich löschen?')){history=[];localStorage.setItem('vx_history','[]');renderHistory();}}
 function copyPrompt(){let prompt=`Erstelle 10 hochwertige, eindeutige und natürlich klingende deutsche Rätsel für die Ergotherapie. Diagnose/Schwerpunkt gebe ich dir jeweils separat. Verwende phonetische Lautverfremdung und absichtlich irreführende Wortgrenzen/Leerzeichen. Jede Lösung muss durch langsames lautes Vorlesen eindeutig erkennbar sein. Gib ausschließlich ein valides JSON-Array mit Objekten in diesem Format zurück: [{"cipher":"verschlüsselter Satz","solution":"korrekter Satz","hint":"kurzer Tipp","type":"phonetic|spaces|syllables","difficulty":"leicht|mittel|schwer","alternatives":["mögliche alternative Lösung"]}]. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen.`;navigator.clipboard.writeText(prompt).then(()=>alert('Prompt kopiert! Öffne ChatGPT, ergänze Diagnose und Schwerpunkt und bitte um ein JSON-Rätselpaket.')).catch(()=>{document.getElementById('jsonImport').value=prompt;});}
-function importPuzzles(){try{let arr=JSON.parse(document.getElementById('jsonImport').value);if(!Array.isArray(arr))throw Error('Es wird ein JSON-Array erwartet.');let valid=arr.filter(p=>p.cipher&&p.solution);if(!valid.length)throw Error('Keine gültigen Rätsel gefunden.');custom=[...custom,...valid];localStorage.setItem('vx_custom',JSON.stringify(custom));let el=document.getElementById('importStatus');el.textContent=`${valid.length} Rätsel erfolgreich hinzugefügt.`;el.classList.remove('hidden');document.getElementById('jsonImport').value='';}catch(e){let el=document.getElementById('importStatus');el.textContent='Import nicht möglich: '+e.message;el.classList.remove('hidden');}}
+function importPuzzles(){try{let arr=JSON.parse(document.getElementById('jsonImport').value);if(!Array.isArray(arr))throw Error('Es wird ein JSON-Array erwartet.');let valid=arr.filter(p=>p.cipher&&p.solution);if(!valid.length)throw Error('Keine gültigen Rätsel gefunden.');builtins.length=0;localStorage.setItem('vx_base_cleared','1');custom=valid;localStorage.setItem('vx_custom',JSON.stringify(custom));let el=document.getElementById('importStatus');el.textContent=valid.length+' neue Aufgaben importiert. Die vorherige Aufgabenbibliothek wurde vollständig ersetzt.';el.classList.remove('hidden');document.getElementById('jsonImport').value='';}catch(e){let el=document.getElementById('importStatus');el.textContent='Import nicht möglich: '+e.message;el.classList.remove('hidden');}}
 function exportPuzzles(){let blob=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meine-raetsel.json';a.click();URL.revokeObjectURL(a.href);}
 function setFont(v){document.documentElement.style.fontSize=v+'px';localStorage.setItem('vx_font',v);}
 function saveSettings(){let v=document.getElementById('fontSize').value;setFont(v);alert('Einstellungen gespeichert.');}
