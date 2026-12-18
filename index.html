@@ -49,7 +49,7 @@ header:after{content:"";position:absolute;width:230px;height:230px;border:1px so
 .brand{font-size:27px;letter-spacing:-.8px}
 .tag{font-size:13px;letter-spacing:.02em}
 main{max-width:800px;padding-top:20px}
-.nav{position:sticky;top:8px;z-index:5;padding:7px;background:#f1f5f2eF;backdrop-filter:blur(12px);border:1px solid #dce8e1;border-radius:16px;box-shadow:0 5px 18px #183b3510}
+.nav{position:relative;top:auto;z-index:1;padding:7px;background:#fff3d9;border:1px solid #f4d28a;border-radius:16px;box-shadow:0 4px 14px #9b68151a}
 .nav button{border-radius:11px;padding:10px 12px;font-size:14px}
 .card{border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 12px 32px rgba(20,65,49,.065);transition:transform .18s ease,box-shadow .18s ease}
 .card h1{letter-spacing:-.55px;font-size:25px}
@@ -95,9 +95,9 @@ header:after{animation:floatOrb 12s ease-in-out infinite alternate}
 #home .card:first-child{border-top:4px solid #f0ad55;background:linear-gradient(145deg,#fff,#fff9f1)}
 #home .card:nth-child(2){background:linear-gradient(145deg,#fff,#f2efff)}
 #home .card:nth-child(3){background:linear-gradient(145deg,#fff,#eef9f5)}
-.nav{background:#ffffffd9;border-color:#e5def5;box-shadow:0 8px 24px #493b8b12}
-.nav button{background:#f0edff;color:#5142a2}
-.nav button:hover{background:#ded7ff}
+.nav{background:#fff3d9;border-color:#f4d28a;box-shadow:0 4px 14px #9b68151a}
+.nav button{background:#ffcf70;color:#563400}
+.nav button:hover{background:#ffb936}
 button{background:linear-gradient(135deg,#6253bd,#8068d4);box-shadow:0 5px 13px #6253bd2b}
 button.secondary{background:linear-gradient(135deg,#e9e4ff,#f4eaff);color:#5142a2}
 button.ghost{color:#5142a2;border-color:#d9d0f0}
@@ -170,7 +170,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 <div class="companion" aria-live="polite"><div class="buddy" aria-hidden="true"><div class="buddy-ear left"></div><div class="buddy-ear right"></div><div class="buddy-face"><span class="buddy-eye"></span><span class="buddy-eye"></span><span class="buddy-smile"></span></div><div class="buddy-feet"></div></div><div class="speech" id="buddySpeech">Du schaffst das! Lies ganz in deinem Tempo. 🌟</div></div>
 <div class="progress"><div class="bar" id="progress" style="width:0%"></div></div>
 <div class="bigpuzzle" id="puzzle"></div>
-<p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p><div class="actions"><button class="secondary" onclick="speakTask()">🔊 Aufgabe vorlesen</button><button class="ghost" onclick="skipPuzzle()">Aufgabe überspringen</button></div>
+<p class="muted" style="text-align:center">Lies den Satz langsam und möglichst laut vor. Lass dir Zeit und verbinde die Laute miteinander.</p><div class="actions"><button class="secondary" onclick="speakTask()">🔊 Aufgabe vorlesen</button><button class="ghost" type="button" onclick="skipPuzzle();return false">Aufgabe überspringen</button></div>
 <label for="answer">Deine Lösung</label><textarea id="answer" placeholder="Schreibe den entschlüsselten Satz hier ..."></textarea>
 <div class="actions"><button onclick="checkAnswer()">Antwort prüfen</button><button class="secondary" onclick="hint()">Tipp anzeigen</button><button class="ghost" onclick="reveal()">Lösung anzeigen</button></div>
 <div id="feedback" class="notice hidden"></div>
@@ -199,7 +199,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 
 <section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
 <footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
-<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.7.1</div>
+<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.7.2</div>
 </main>
 <script>
 const builtins = [
@@ -297,7 +297,7 @@ function renderWordfind(){const x=wordfindItems[wordfindIndex];document.getEleme
 function checkWordfind(w){const x=wordfindItems[wordfindIndex],ok=w===x.word,e=document.getElementById('wfFeedback');e.textContent=ok?'Richtig! Das gesuchte Wort ist '+x.word+'. Sehr gut!':'Das passt noch nicht. Nutze einen weiteren Hinweis oder versuche es erneut.';e.classList.remove('hidden');document.getElementById('wfSpeech').textContent=ok?'Juhu, gefunden! 🎉':'Kein Problem – wir suchen gemeinsam weiter.';}
 function wordfindHint(){const x=wordfindItems[wordfindIndex];if(wordfindHintIndex<x.hints.length-1){wordfindHintIndex++;renderWordfind();}}
 function nextWordfind(){wordfindIndex=(wordfindIndex+1)%wordfindItems.length;wordfindHintIndex=0;renderWordfind();}
-function skipPuzzle(){results[idx]=results[idx]||{answer:'',correct:false,skipped:true};buddyReact('skip','Kein Problem – wir machen mit der nächsten Aufgabe weiter! 🤷');nextPuzzle();}
+function skipPuzzle(){if(!Array.isArray(game)||game.length===0||!game[idx])return;results[idx]={answer:'',correct:false,skipped:true};const msg='Aufgabe übersprungen – wir machen mit der nächsten weiter! 🤷';const speech=document.getElementById('buddySpeech');if(speech)speech.textContent=msg;const mascot=document.querySelector('#game .buddy');if(mascot){mascot.classList.remove('startle','happy');mascot.classList.add('shrug');}const next=document.getElementById('nextBtn');if(next)next.classList.add('hidden');nextPuzzle();}
 function buddyReact(kind,msg){const b=document.querySelector('#game .buddy'),c=document.querySelector('#game .companion'),s=document.getElementById('buddySpeech');if(b){b.classList.remove('startle','shrug','happy');void b.offsetWidth;b.classList.add(kind==='error'?'startle':kind==='success'?'happy':kind==='skip'?'shrug':'');}if(c){c.classList.remove('error','success');c.classList.add(kind==='error'?'error':kind==='success'?'success':'');}if(s&&msg)s.textContent=msg;}
 function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.035;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch(e){}}
 function feedback(msg){let el=document.getElementById('feedback');el.textContent=msg;el.classList.remove('hidden');}
