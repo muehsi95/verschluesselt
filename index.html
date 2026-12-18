@@ -103,7 +103,7 @@ footer{padding:24px 12px}
 <div class="grid">
 <div><label for="diagnosis">Diagnose / Erkrankung</label><input id="diagnosis" list="diagnoses" placeholder="z. B. Parkinson"><datalist id="diagnoses"><option>Parkinson</option><option>Schlaganfall</option><option>Aphasie</option><option>Demenz</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Depression</option><option>Leichte kognitive Störung</option><option>Andere / keine Angabe</option></datalist></div>
 <div><label for="focus">Therapieschwerpunkt</label><input id="focus" placeholder="z. B. Wortfindung, Aufmerksamkeit"></div>
-<div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option selected>Mittel</option><option>Schwer</option><option>Automatisch steigern</option></select></div>
+<div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option>Mittel</option><option selected>Schwer</option><option>Automatisch steigern</option></select></div>
 <div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
 </div>
 <label for="type">Rätselart</label><select id="type"><option value="all">Alle Rätselarten gemischt</option><option value="phonetic">Lautmalerei / phonetisch</option><option value="words">Einzelwörter</option></select>
@@ -205,7 +205,7 @@ function startGame(){
  if(game.length<count) document.getElementById('intro').textContent+=` Für diese Auswahl stehen ${game.length} unterschiedliche Rätsel zur Verfügung.`;
  show('game');renderPuzzle();
 }
-function cardCase(value){const chars=[...value];let mode=Math.random()<.5;let run=0;return chars.map(ch=>{if(!/[\\p{L}]/u.test(ch)){run=0;if(/[.!?;:,]/.test(ch))mode=Math.random()<.5;return ch;}if(run===0&&Math.random()<.62)mode=!mode;const out=mode?ch.toLocaleUpperCase('de'):ch.toLocaleLowerCase('de');run++;if(run>=2+Math.floor(Math.random()*4)){mode=!mode;run=0;}return out;}).join('');}
+function cardCase(value){const chars=[...value];let mode=Math.random()<.5;let run=0;return chars.map(ch=>{if(!/[\p{L}]/u.test(ch)){run=0;if(/[.!?;:,]/.test(ch))mode=Math.random()<.5;return ch;}if(run===0&&Math.random()<.62)mode=!mode;const out=mode?ch.toLocaleUpperCase('de'):ch.toLocaleLowerCase('de');run++;if(run>=2+Math.floor(Math.random()*4)){mode=!mode;run=0;}return out;}).join('');}
 function renderPuzzle(){
  const p=game[idx];document.getElementById('roundlabel').textContent=`Runde ${idx+1} von ${game.length}`;
  document.getElementById('levelLabel').textContent=meta.difficulty;
