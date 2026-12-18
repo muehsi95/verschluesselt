@@ -1,5 +1,5 @@
 /* Verschlüsselt – versionierter App-Cache mit automatischer Aktualisierung */
-const CACHE_NAME = 'verschluesselt-v13';
+const CACHE_NAME = 'verschluesselt-v14';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
