@@ -132,7 +132,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 @keyframes blinkBuddy{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
 @media(max-width:420px){.companion{gap:9px;padding:10px}.buddy{transform:scale(.88);transform-origin:center;width:66px;flex-basis:66px}.speech{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.buddy,.buddy-eye{animation:none!important}}
-</style><style>.word-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.word-options button{background:#f0edff;color:#5142a2;border:1px solid #d9d0f0;box-shadow:none}.buddy.shrug:after{content:"🤷";position:absolute;right:-5px;top:18px;font-size:23px}</style>
+</style><style>.word-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.word-options button{background:#f0edff;color:#5142a2;border:1px solid #d9d0f0;box-shadow:none}.buddy.shrug:after{content:"🤷";position:absolute;right:-5px;top:18px;font-size:23px}</style><style>.buddy.startle .buddy-face{transform:translateY(-3px) scale(.94)}.buddy.happy .buddy-face{animation:buddyHop .45s ease 2}.buddy.shrug:after{content:"🤷";position:absolute;right:-5px;top:18px;font-size:23px}.companion.error .speech{background:#fff0ee;color:#8b3c34}.companion.success .speech{background:#edf9ef;color:#226b43}@keyframes buddyHop{50%{transform:translateY(-9px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){.buddy.happy .buddy-face{animation:none}}</style>
 </head>
 <body>
 <header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
@@ -199,7 +199,7 @@ button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
 
 <section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
 <footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
-<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.7.0</div>
+<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.7.1</div>
 </main>
 <script>
 const builtins = [
@@ -247,7 +247,7 @@ const builtins = [
 ];
 let custom=JSON.parse(localStorage.getItem('vx_custom')||'[]');
 let history=JSON.parse(localStorage.getItem('vx_history')||'[]');
-let game=[],idx=0,results=[],hintsUsed=0,meta={},wordfindIndex=0,wordfindHintIndex=0;
+let game=[],idx=0,results=[],hintsUsed=0,meta={},wordfindIndex=0,wordfindHintIndex=0,gameStartedAt=0;
 const wordfindItems=[
 {word:"Thermometer",category:"Haushalt",hints:["Damit lässt sich etwas messen.","Es zeigt die Temperatur an.","Man verwendet es beispielsweise bei Fieber."],options:["Thermometer","Stethoskop","Waage","Pflaster"]},
 {word:"Regenschirm",category:"Alltag",hints:["Diesen Gegenstand nimmt man bei bestimmtem Wetter mit.","Er schützt vor Nässe von oben.","Man spannt ihn auf, wenn es regnet."],options:["Sonnenbrille","Regenschirm","Rucksack","Handtuch"]},
@@ -274,7 +274,7 @@ function startGame(){
  if(diff==='Sehr schwer') pool=pool.filter(p=>['sehr schwer','schwer'].includes((p.difficulty||'').toLocaleLowerCase('de'))); else if(diff!=='Automatisch steigern') pool=pool.filter(p=>(p.difficulty||'').toLocaleLowerCase('de')===diff.toLocaleLowerCase('de'));
  if(!pool.length){alert('Für diese Auswahl sind noch keine passenden Rätsel vorhanden. Bitte wähle eine andere Schwierigkeit oder importiere passende Rätsel.');return;}
  game=shuffleArray(pool).slice(0,Math.min(count,pool.length));
- idx=0;results=[];hintsUsed=0;meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
+ idx=0;results=[];hintsUsed=0;gameStartedAt=Date.now();meta={diagnosis:d,focus:f,difficulty:diff,count:game.length};
  document.getElementById('intro').textContent=`Heute trainieren wir spielerisch sprachliche und kognitive Fähigkeiten. Schwerpunkt: ${f}. Die Diagnose (${d}) dient als Kontext, nicht als Aussage über individuelle Fähigkeiten. Die Rätsel erscheinen in einer zufälligen Reihenfolge – jedes nur einmal. Lies Wörter und Sätze in deinem Tempo laut vor.`;
  if(game.length<count) document.getElementById('intro').textContent+=` Für diese Auswahl stehen ${game.length} unterschiedliche Rätsel zur Verfügung.`;
  show('game');renderPuzzle();encourage();
@@ -297,7 +297,9 @@ function renderWordfind(){const x=wordfindItems[wordfindIndex];document.getEleme
 function checkWordfind(w){const x=wordfindItems[wordfindIndex],ok=w===x.word,e=document.getElementById('wfFeedback');e.textContent=ok?'Richtig! Das gesuchte Wort ist '+x.word+'. Sehr gut!':'Das passt noch nicht. Nutze einen weiteren Hinweis oder versuche es erneut.';e.classList.remove('hidden');document.getElementById('wfSpeech').textContent=ok?'Juhu, gefunden! 🎉':'Kein Problem – wir suchen gemeinsam weiter.';}
 function wordfindHint(){const x=wordfindItems[wordfindIndex];if(wordfindHintIndex<x.hints.length-1){wordfindHintIndex++;renderWordfind();}}
 function nextWordfind(){wordfindIndex=(wordfindIndex+1)%wordfindItems.length;wordfindHintIndex=0;renderWordfind();}
-function skipPuzzle(){results[idx]=results[idx]||{answer:'',correct:false,skipped:true};const b=document.querySelector('#game .buddy');if(b)b.classList.add('shrug');nextPuzzle();}
+function skipPuzzle(){results[idx]=results[idx]||{answer:'',correct:false,skipped:true};buddyReact('skip','Kein Problem – wir machen mit der nächsten Aufgabe weiter! 🤷');nextPuzzle();}
+function buddyReact(kind,msg){const b=document.querySelector('#game .buddy'),c=document.querySelector('#game .companion'),s=document.getElementById('buddySpeech');if(b){b.classList.remove('startle','shrug','happy');void b.offsetWidth;b.classList.add(kind==='error'?'startle':kind==='success'?'happy':kind==='skip'?'shrug':'');}if(c){c.classList.remove('error','success');c.classList.add(kind==='error'?'error':kind==='success'?'success':'');}if(s&&msg)s.textContent=msg;}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.035;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch(e){}}
 function feedback(msg){let el=document.getElementById('feedback');el.textContent=msg;el.classList.remove('hidden');}
 function checkAnswer(){
  let p=game[idx], a=document.getElementById('answer').value.trim();
@@ -306,17 +308,17 @@ function checkAnswer(){
  if(!correct && p.alternatives){correct=p.alternatives.some(x=>norm(x)===norm(a));}
  results[idx]={answer:a,correct,hint:false,revealed:false};
  feedback(correct?'Richtig gelöst! Sehr gut – du hast den Satz entschlüsselt. 🌟':`Danke für deinen Versuch! Die Lösung lautet: ${p.solution} Du kannst die Lautfolge noch einmal langsam sprechen.`);
- document.getElementById('nextBtn').classList.remove('hidden');
+ document.getElementById('nextBtn').classList.remove('hidden');buddyReact(correct?'success':'error',correct?'Das war klasse! 🎉':'Oh, knapp daneben! Wir versuchen es weiter. 🤗');if(correct&&document.getElementById('sound')?.checked)beep();
 }
 function hint(){let p=game[idx];hintsUsed++;if(!results[idx])results[idx]={answer:'',correct:false,hint:true,revealed:false};else results[idx].hint=true;feedback('💡 Tipp: '+(p.hint||'Lies den Satz langsam laut vor und achte auf die Wortgrenzen.'));}
 function reveal(){let p=game[idx];if(!results[idx])results[idx]={answer:'',correct:false,hint:false,revealed:true};else results[idx].revealed=true;feedback('Lösung: '+p.solution);}
 function nextPuzzle(){if(idx<game.length-1){idx++;renderPuzzle();}else endGame(false);}
 function endGame(early){
- const done=results.filter(Boolean),correct=done.filter(r=>r.correct).length;
+ const done=results.filter(Boolean),correct=done.filter(r=>r.correct).length,elapsed=Math.max(0,Math.round((Date.now()-gameStartedAt)/1000)),skipped=done.filter(r=>r.skipped).length,assisted=done.filter(r=>r.hint||r.revealed).length;
  history.unshift({date:new Date().toLocaleString('de-DE'),diagnosis:meta.diagnosis,focus:meta.focus,total:done.length,correct,hints:hintsUsed,early});
  localStorage.setItem('vx_history',JSON.stringify(history.slice(0,100)));
  let rows=game.map((p,i)=>{let r=results[i]||{};return `<div class="listitem"><b>${i+1}. ${p.cipher}</b><br><span class="muted">${p.solution}</span><br><span>${r.correct?'✅ Richtig':r.revealed?'👁 Lösung angesehen':r.hint?'💡 Tipp genutzt':'— Nicht bearbeitet'}</span></div>`}).join('');
- document.getElementById('summaryContent').innerHTML=`<h1>Deine Auswertung</h1><p class="muted">${meta.diagnosis} · Schwerpunkt: ${meta.focus}</p><div class="grid"><div class="notice"><div class="stat">${correct}/${done.length}</div><div class="muted">Richtig gelöst</div></div><div class="notice"><div class="stat">${done.length?Math.round(correct/done.length*100):0}%</div><div class="muted">Erfolgsquote der bearbeiteten Aufgaben</div></div><div class="notice"><div class="stat">${hintsUsed}</div><div class="muted">Angezeigte Tipps</div></div><div class="notice"><div class="stat">${done.length}</div><div class="muted">Bearbeitete Aufgaben</div></div></div><h2>Aufgaben und Lösungen</h2>${rows}<h2>Therapeutische Einordnung</h2><p>In dieser Spieleinheit wurden insbesondere Lauterkennung, phonologische Verarbeitung, Wortfindung, Aufmerksamkeit und kognitive Flexibilität angesprochen.</p><p><b>Beobachtbar dokumentiert:</b> Anzahl der bearbeiteten Aufgaben, korrekt entschlüsselte Sätze sowie angezeigte Tipps und Lösungen. Die App kann daraus keine Diagnose oder verlässliche Aussage über die allgemeine Leistungsfähigkeit ableiten.</p><p class="muted">${early?'Die Einheit wurde vorzeitig beendet.':'Die geplante Spieleinheit wurde abgeschlossen.'} Die Rückmeldung ist eine spielbezogene Zusammenfassung und kein standardisierter Test.</p>`;
+ document.getElementById('summaryContent').innerHTML=`<h1>Deine Auswertung</h1><p class="muted">${meta.diagnosis} · Schwerpunkt: ${meta.focus}</p><div class="grid"><div class="notice"><div class="stat">${correct}/${done.length}</div><div class="muted">Richtig gelöst</div></div><div class="notice"><div class="stat">${done.length?Math.round(correct/done.length*100):0}%</div><div class="muted">Erfolgsquote der bearbeiteten Aufgaben</div></div><div class="notice"><div class="stat">${hintsUsed}</div><div class="muted">Angezeigte Tipps</div></div><div class="notice"><div class="stat">${done.length}</div><div class="muted">Bearbeitete Aufgaben</div></div></div><h2>Aufgaben und Lösungen</h2>${rows}<h2>Therapeutische Einordnung</h2><p><b>Einheitsdauer:</b> ${Math.floor(elapsed/60)} Min. ${elapsed%60} Sek. · Übersprungene Aufgaben: ${skipped} · Aufgaben mit Tipp oder Lösung: ${assisted}</p><p>In dieser Spieleinheit wurden insbesondere Lauterkennung, phonologische Verarbeitung, Wortfindung, Aufmerksamkeit und kognitive Flexibilität angesprochen.</p><p><b>Beobachtbar dokumentiert:</b> Anzahl der bearbeiteten Aufgaben, korrekt entschlüsselte Sätze sowie angezeigte Tipps und Lösungen. Die App kann daraus keine Diagnose oder verlässliche Aussage über die allgemeine Leistungsfähigkeit ableiten.</p><p class="muted">${early?'Die Einheit wurde vorzeitig beendet.':'Die geplante Spieleinheit wurde abgeschlossen.'} Die Rückmeldung ist eine spielbezogene Zusammenfassung und kein standardisierter Test.</p>`;
  show('summary');
 }
 function renderLibrary(){let all=[...builtins,...custom],q=(document.getElementById('librarySearch')?.value||'').toLocaleLowerCase('de'),f=document.getElementById('libraryFilter')?.value||'all';all=all.filter(p=>(f==='all'||(p.difficulty||'').toLowerCase()===f)&&(!q||(p.cipher+' '+p.solution).toLocaleLowerCase('de').includes(q)));document.getElementById('libraryList').innerHTML=all.map((p,i)=>'<div class="listitem"><b>'+(i+1)+'. '+p.cipher+'</b><br><span class="muted">'+(p.difficulty||'nicht angegeben')+' · '+(p.type||'allgemein')+'</span></div>').join('')||'<p class="muted">Keine passenden Rätsel gefunden.</p>';}
@@ -328,6 +330,6 @@ function exportPuzzles(){let blob=new Blob([JSON.stringify(custom,null,2)],{type
 function setFont(v){document.documentElement.style.fontSize=v+'px';localStorage.setItem('vx_font',v);}
 function saveSettings(){let v=document.getElementById('fontSize').value;setFont(v);alert('Einstellungen gespeichert.');}
 if(localStorage.getItem('vx_font')){document.documentElement.style.fontSize=localStorage.getItem('vx_font')+'px';document.getElementById('fontSize').value=localStorage.getItem('vx_font');}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),21600000);}).catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(reg=>reg&&reg.update());});}
 </script>
 </body></html>
