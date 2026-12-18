@@ -84,6 +84,38 @@ footer{padding:24px 12px}
 @media(max-width:480px){.bigpuzzle{min-height:135px}}
 </style>
 
+<style>
+:root{--bg:#f4f3fb;--card:#fff;--ink:#25233b;--muted:#6d6a82;--brand:#6253bd;--brand2:#eeeaff;--line:#e4def5;--shadow:0 14px 34px rgba(62,48,116,.10)}
+body{background:radial-gradient(circle at 8% 12%,#ffe8ef 0,transparent 26%),radial-gradient(circle at 92% 20%,#e1f7f1 0,transparent 28%),linear-gradient(145deg,#f8f6ff,#f1f8f7);background-attachment:fixed}
+header{background:linear-gradient(120deg,#5142a2,#7658c9 52%,#3e9b91);box-shadow:0 12px 30px #493b8b30}
+header:after{animation:floatOrb 12s ease-in-out infinite alternate}
+.brand{letter-spacing:-.7px}
+.card{border:1px solid #e8e2f5;box-shadow:0 12px 32px rgba(66,51,125,.075);animation:riseIn .45s both}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}
+#home .card:first-child{border-top:4px solid #f0ad55;background:linear-gradient(145deg,#fff,#fff9f1)}
+#home .card:nth-child(2){background:linear-gradient(145deg,#fff,#f2efff)}
+#home .card:nth-child(3){background:linear-gradient(145deg,#fff,#eef9f5)}
+.nav{background:#ffffffd9;border-color:#e5def5;box-shadow:0 8px 24px #493b8b12}
+.nav button{background:#f0edff;color:#5142a2}
+.nav button:hover{background:#ded7ff}
+button{background:linear-gradient(135deg,#6253bd,#8068d4);box-shadow:0 5px 13px #6253bd2b}
+button.secondary{background:linear-gradient(135deg,#e9e4ff,#f4eaff);color:#5142a2}
+button.ghost{color:#5142a2;border-color:#d9d0f0}
+input,select,textarea{border-color:#d9d2ee;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#826bd3;box-shadow:0 0 0 4px #826bd322}
+.notice{background:linear-gradient(120deg,#f1edff,#eaf8f3);border-color:#e4def5}
+.pill{background:#fff0d9;color:#945b12}
+.bigpuzzle{background:linear-gradient(145deg,#fff9e9,#f0edff);border-color:#e6c982;box-shadow:0 7px 0 #e7d8b8,0 16px 30px #5142a21a}
+.progress{background:#eeeaf7}.bar{background:linear-gradient(90deg,#efaa52,#8b70dc,#48b49c)}
+#puzzle{animation:cardPop .35s ease-out}
+button:focus-visible{outline:3px solid #efb75c;outline-offset:3px}
+#appVersion{position:fixed;right:10px;bottom:9px;z-index:20;padding:5px 9px;border-radius:20px;background:#28233dcc;color:#fff;font-size:10px;letter-spacing:.04em;box-shadow:0 3px 12px #17132d30;backdrop-filter:blur(8px)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardPop{from{opacity:.3;transform:scale(.975) translateY(7px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes floatOrb{from{transform:translate(0,0) rotate(0)}to{transform:translate(-28px,20px) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){#appVersion{bottom:6px;right:7px;font-size:9px}}
+</style>
 </head>
 <body>
 <header><div class="head"><div><div class="brand">🧩 Verschlüsselt</div><div class="tag">Dein persönliches ergotherapeutisches Trainingswerkzeug</div></div><span class="pill" style="background:#ffffff24;color:#fff">Offline-App</span></div></header>
@@ -101,7 +133,7 @@ footer{padding:24px 12px}
 <p class="muted">Starte eine neue Einheit, passe sie an den therapeutischen Schwerpunkt an oder verwalte deine eigenen Rätsel.</p>
 <div class="notice" style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">🔀</span><span><b>Zufällige Rätselreihenfolge</b><br><span class="muted">Jede Einheit erhält eine neue Mischung – ohne Wiederholungen innerhalb derselben Runde.</span></span></div>
 <div class="grid">
-<div><label for="diagnosis">Diagnose / Erkrankung</label><input id="diagnosis" list="diagnoses" placeholder="z. B. Parkinson"><datalist id="diagnoses"><option>Parkinson</option><option>Schlaganfall</option><option>Aphasie</option><option>Demenz</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Depression</option><option>Leichte kognitive Störung</option><option>Andere / keine Angabe</option></datalist></div>
+<div><label for="diagnosis">Diagnose / Erkrankung</label><select id="diagnosis"><option value="">Bitte auswählen …</option><optgroup label="Neurologie"><option>Schlaganfall</option><option>Aphasie</option><option>Parkinson</option><option>Multiple Sklerose</option><option>Schädel-Hirn-Trauma</option><option>Hirntumor / Zustand nach Hirnoperation</option><option>Epilepsie</option><option>Polyneuropathie</option><option>Demenz nach vaskulärer Ursache</option></optgroup><optgroup label="Kognition und Gedächtnis"><option>Alzheimer-Demenz</option><option>Frontotemporale Demenz</option><option>Lewy-Körper-Demenz</option><option>Gemischte Demenz</option><option>Leichte kognitive Störung</option><option>Aufmerksamkeits- und Gedächtnisstörung</option></optgroup><optgroup label="Psychische Gesundheit"><option>Depression</option><option>Angststörung</option><option>Schizophrenie / psychotische Erkrankung</option><option>Psychische Belastungsreaktion</option></optgroup><optgroup label="Entwicklung und Lernen"><option>ADHS</option><option>Autismus-Spektrum</option><option>Entwicklungsverzögerung</option><option>Intellektuelle Beeinträchtigung</option><option>Sprachentwicklungsstörung</option><option>Lese-Rechtschreib-Störung</option></optgroup><optgroup label="Weitere Einsatzbereiche"><option>Geriatrische Mehrfacherkrankung</option><option>Chronische Erkrankung mit kognitiven Einschränkungen</option><option>Onkologische Erkrankung / Fatigue</option><option>Orthopädische Erkrankung – ergänzendes kognitives Training</option><option>Andere / keine Angabe</option></optgroup></select></div>
 <div><label for="focus">Therapieschwerpunkt</label><input id="focus" placeholder="z. B. Wortfindung, Aufmerksamkeit"></div>
 <div><label for="difficulty">Schwierigkeit</label><select id="difficulty"><option>Leicht</option><option>Mittel</option><option selected>Schwer</option><option>Automatisch steigern</option></select></div>
 <div><label for="count">Anzahl Rätsel</label><input id="count" type="number" min="1" max="50" value="15"></div>
@@ -149,6 +181,7 @@ footer{padding:24px 12px}
 
 <section id="settings" class="hidden"><div class="card"><h1>Einstellungen</h1><label for="fontSize">Schriftgröße</label><select id="fontSize" onchange="setFont(this.value)"><option value="16">Normal</option><option value="18">Groß</option><option value="20">Sehr groß</option></select><label><input type="checkbox" id="sound" style="width:auto"> Dezente akustische Rückmeldung (falls vom Gerät unterstützt)</label><p class="muted">Deine Einstellungen werden auf diesem Gerät gespeichert.</p><button onclick="saveSettings()">Einstellungen speichern</button></div></section>
 <footer>Verschlüsselt · Persönlicher Prototyp · Lokale Speicherung</footer>
+<div id="appVersion" aria-label="Programmversion">Verschlüsselt · Version 1.5.0</div>
 </main>
 <script>
 const builtins = [
